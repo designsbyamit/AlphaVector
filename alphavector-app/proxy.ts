@@ -14,6 +14,7 @@ const PUBLIC_PATHS = [
   '/api/auth/google',
   '/api/auth/signup',
   '/api/auth/login',
+  '/api/auth/providers',
   '/api/health',
   '/api/cron', // enforces its own bearer secret (CRON_SECRET)
   '/privacy',
