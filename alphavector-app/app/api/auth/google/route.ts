@@ -5,6 +5,9 @@ import crypto from 'crypto'
 
 export async function GET(req: NextRequest) {
   const redirect = req.nextUrl.searchParams.get('redirect') ?? '/'
+  if (!(process.env.GOOGLE_CLIENT_ID ?? '').trim() || !(process.env.GOOGLE_CLIENT_SECRET ?? '').trim()) {
+    return NextResponse.json({ error: 'Google sign-in is not available right now. Please use your email instead.' }, { status: 503 })
+  }
 
   const client = new OAuth2Client(
     process.env.GOOGLE_CLIENT_ID,

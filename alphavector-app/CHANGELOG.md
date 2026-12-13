@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-13: AI fallback, lighter-analysis notice, sign-in fixes
+
+### AI providers
+- Backup models are only called when their key is set. With no GROQ_API_KEY or OPENROUTER_API_KEY the real Gemini error is reported, not "401 Invalid API Key".
+- Extraction (resume reading) uses Gemini when Groq is not configured or fails.
+- Judgement calls get 80s on the first Gemini model and 115s in total. A timed-out model is skipped for 45s, not 5 minutes, so one slow reply no longer pushes every request onto weaker models.
+- The agent team has a 175s deadline, so the single-call fallback always finishes inside the 300s function limit.
+
+### Lighter analysis
+- Each run records which providers answered. A backup model, or the agent team falling back, marks the Blueprint as the lighter analysis (`analysisQuality` on the Blueprint).
+- The Blueprint shows a dismissible notice for the lighter analysis.
+- The owner is alerted: every lighter run is an AuditEvent `ops.lite_analysis`; at most once an hour an email (RESEND_API_KEY, to OPS_ALERT_EMAIL or uxbyamit@gmail.com) and/or a webhook post (OPS_ALERT_WEBHOOK_URL). `/api/health` shows the count and key status.
+
+### Fixes
+- Interest suggestions say "Your work mentions" with the whole matched word ("prototyping", not "prototyp").
+- Grounding rule: descriptions may not add goals, outcomes or metrics the person did not state.
+- Google sign-in is hidden when it is not configured; the Save modal now fetches the Google URL instead of opening raw JSON.
+
 ## Unreleased (staging) - 2026-10-08
 
 Blueprint areas 7, 15 and 19: deterministic scoring and schema contracts. Career Alpha flow and algorithm are unchanged.

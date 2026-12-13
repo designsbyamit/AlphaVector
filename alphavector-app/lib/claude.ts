@@ -11,7 +11,8 @@ import { ExtractedCareerData, Blueprint, ValidatedCareerData, CareerAlphaIntelli
 // Groq — fast, used for extraction only
 const GROQ_MODEL = process.env.GROQ_MODEL ?? 'openai/gpt-oss-120b'
 const GROQ_FALLBACK_MODEL = 'openai/gpt-oss-20b'
-function getGroq() { return new Groq({ apiKey: process.env.GROQ_API_KEY ?? '' }) }
+function getGroq() { return new Groq({ apiKey: (process.env.GROQ_API_KEY ?? '').trim() }) }
+const hasGroq = () => !!(process.env.GROQ_API_KEY ?? '').trim()
 
 
 // ── Stage 1: Extract structured career data from raw text ──────────────────
@@ -91,29 +92,48 @@ ${urlContext ? `Profile URLs:\n${urlContext}` : ''}`,
       },
     ]
 
-  let response
-  try {
-    response = await groq.chat.completions.create({
-      model: GROQ_MODEL,
-      temperature: 0,
-      response_format: { type: 'json_object' },
-      messages: extractionMessages,
-    })
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    const isModelError = message.includes('model_not_found') || message.includes('does not exist')
-    if (!isModelError || GROQ_MODEL === GROQ_FALLBACK_MODEL) throw err
+  // Groq is fast for this step when it is configured; Gemini reads the same prompt otherwise, or
+  // when Groq fails (an empty or revoked GROQ_API_KEY used to break resume reading outright).
+  const viaGroq = async (): Promise<string> => {
+    let response
+    try {
+      response = await groq.chat.completions.create({
+        model: GROQ_MODEL,
+        temperature: 0,
+        response_format: { type: 'json_object' },
+        messages: extractionMessages,
+      })
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      const isModelError = message.includes('model_not_found') || message.includes('does not exist')
+      if (!isModelError || GROQ_MODEL === GROQ_FALLBACK_MODEL) throw err
 
-    console.warn(`Groq model ${GROQ_MODEL} unavailable. Retrying with ${GROQ_FALLBACK_MODEL}.`)
-    response = await groq.chat.completions.create({
-      model: GROQ_FALLBACK_MODEL,
-      temperature: 0,
-      response_format: { type: 'json_object' },
-      messages: extractionMessages,
-    })
+      console.warn(`Groq model ${GROQ_MODEL} unavailable. Retrying with ${GROQ_FALLBACK_MODEL}.`)
+      response = await groq.chat.completions.create({
+        model: GROQ_FALLBACK_MODEL,
+        temperature: 0,
+        response_format: { type: 'json_object' },
+        messages: extractionMessages,
+      })
+    }
+    return response.choices[0]?.message?.content ?? '{}'
+  }
+  const viaGemini = async (): Promise<string> => {
+    const { generateWithGemini } = await import('@/lib/router')
+    return generateWithGemini([{ text: extractionMessages[1].content }], extractionMessages[0].content)
   }
 
-  const text = response.choices[0]?.message?.content ?? '{}'
+  let text: string
+  if (hasGroq()) {
+    try {
+      text = await viaGroq()
+    } catch (err) {
+      console.warn('Groq extraction failed, using Gemini:', err instanceof Error ? err.message.slice(0, 120) : err)
+      text = await viaGemini()
+    }
+  } else {
+    text = await viaGemini()
+  }
   let clean = text.replace(/^```(?:json)?\n?/m, '').replace(/\n?```$/m, '').trim()
 
   // Repair truncated JSON (same pattern as streamBlueprint)

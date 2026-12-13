@@ -1,6 +1,7 @@
 'use client'
 
 import { Suspense, useState } from 'react'
+import { useGoogleSignIn } from '@/lib/use-auth-providers'
 import { useSearchParams } from 'next/navigation'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 
@@ -15,6 +16,7 @@ function LoginForm() {
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [formError, setFormError] = useState('')
+  const googleReady = useGoogleSignIn()
 
   async function handleEmail(e: React.FormEvent) {
     e.preventDefault()
@@ -35,8 +37,9 @@ function LoginForm() {
   async function handleGoogle() {
     try {
       const res = await fetch(`/api/auth/google?redirect=${encodeURIComponent(redirect)}`)
-      if (!res.ok) throw new Error(`Server error: ${res.status}`)
-      const { url } = await res.json()
+      const data = await res.json().catch(() => ({})) as { url?: string; error?: string }
+      if (!res.ok || !data.url) { setFormError(data.error ?? `Server error: ${res.status}`); return }
+      const { url } = data
       window.location.href = url
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Network error — please try again'
@@ -78,6 +81,7 @@ function LoginForm() {
             </button>
           </form>
 
+          {googleReady && (<>
           <div className="flex items-center gap-3 text-[10px] text-[var(--text-muted)]">
             <span className="flex-1 h-px bg-[var(--border-ws)]" />or<span className="flex-1 h-px bg-[var(--border-ws)]" />
           </div>
@@ -95,6 +99,7 @@ function LoginForm() {
             </svg>
             Continue with Google
           </button>
+          </>)}
 
           {error && (
             <p className="text-xs text-red-400 text-center font-jakarta">

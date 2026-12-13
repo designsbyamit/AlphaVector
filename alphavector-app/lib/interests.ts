@@ -95,6 +95,16 @@ function haystack(data: Partial<ExtractedCareerData>): { text: string; roles: st
   return { text: ` ${roles} ${projects} ${skills} `.toLowerCase(), roles: roles.toLowerCase() }
 }
 
+/** The whole word a keyword matched, so a stem like "prototyp" reads as "prototyping". */
+export function matchedWord(text: string, kw: string): string {
+  const i = text.indexOf(kw)
+  if (i < 0) return kw
+  let a = i, b = i + kw.length
+  while (a > 0 && /[a-z0-9-]/.test(text[a - 1])) a--
+  while (b < text.length && /[a-z0-9-]/.test(text[b])) b++
+  return text.slice(a, b)
+}
+
 const hits = (text: string, kw: string) => {
   // Short keywords (ai, ar, vr, ml) must match as whole words; longer ones may be prefixes ("prototyp").
   const re = kw.length <= 3 ? new RegExp(`[^a-z]${kw}[^a-z]`, 'g') : new RegExp(kw.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'), 'g')
@@ -114,12 +124,12 @@ export function suggestInterests(data: Partial<ExtractedCareerData> | null | und
     let best = ''
     for (const kw of interest.keywords) {
       const n = hits(text, kw)
-      if (n > 0) { evidence += Math.min(n, 4); if (!best) best = kw }
+      if (n > 0) { evidence += Math.min(n, 4); if (!best) best = kw.length <= 3 ? kw : matchedWord(text, kw) }
       if (hits(roles, kw) > 0) evidence += 1 // in a job title or role description: stronger
     }
     const score = Math.min(evidence, 8) / 8 * 0.7 + interest.affinity[band] * 0.3
     const reason = evidence > 0
-      ? `Your resume mentions “${best}”`
+      ? `Your work mentions “${best}”`
       : `Common next focus at the ${band === 'leader' ? 'leadership' : band} stage`
     return { interest, score, reason, evidence }
   })

@@ -181,7 +181,11 @@ export interface Resource {
   phase?: string
 }
 
+/** Whether the Blueprint came from the full Gemini analysis or the lighter backup path. */
+export interface AnalysisQuality { tier: 'full' | 'lite'; reasons: string[] }
+
 export interface Blueprint {
+  analysisQuality?: AnalysisQuality
   profileMap: {
     identityStatement: string
     yearsOfExperience: number

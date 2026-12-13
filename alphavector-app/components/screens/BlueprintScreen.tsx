@@ -2,7 +2,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Download, Loader2, Lock, Menu, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Download, Gauge, Loader2, Lock, Menu, X } from 'lucide-react'
 import { useWingspan } from '@/context/WingspanContext'
 import { AlphaMark } from '@/components/brand/AlphaMark'
 import { StepErrorBoundary } from '@/components/ui/StepErrorBoundary'
@@ -198,6 +198,7 @@ export function BlueprintScreen() {
     setPending(null)
   }
 
+  const [liteDismissed, setLiteDismissed] = useState(false)
   const hasDeep = !!blueprint?.deepAnalysis && Array.isArray(blueprint.deepAnalysis.agents)
   const openDeepAnalysis = useMemo(
     () => (hasDeep ? () => { setDrawerOpen(false); setModal('deep') } : null),
@@ -290,6 +291,30 @@ export function BlueprintScreen() {
                   </motion.div>
                 )}
               </AnimatePresence>
+
+              {blueprint.analysisQuality?.tier === 'lite' && !liteDismissed && (
+                <div
+                  role="status"
+                  className="mb-8 rounded-[12px] border border-[var(--border-ws)] bg-[var(--surface)] p-4 flex items-start gap-3"
+                >
+                  <Gauge size={16} className="shrink-0 mt-0.5 text-[var(--ws-ink)]" aria-hidden />
+                  <div className="flex-1 text-[13px] leading-relaxed">
+                    <p className="font-semibold text-[var(--text-primary)]">This is the lighter analysis</p>
+                    <p className="text-[var(--text-muted)] mt-1">
+                      Our deep analysis was at capacity, so a faster backup model built this Blueprint. It compared fewer career directions and some detail is thinner.
+                      We have been notified and are upgrading capacity to improve the analysis. Build your Blueprint again later for the full version.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLiteDismissed(true)}
+                    aria-label="Dismiss this notice"
+                    className={`-mr-1 -mt-1 w-8 h-8 rounded-[8px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-dim)] ${FOCUS_RING}`}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
 
               {/* Sections glide in the direction of travel: forward slides in from the right, back from the left. */}
               <AnimatePresence mode="wait" initial={false} custom={direction}>

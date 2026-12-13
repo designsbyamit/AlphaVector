@@ -87,3 +87,9 @@ test('custom skills can be added once, ignoring blanks and duplicates', () => {
   r = { ...r, ...removeExtra(r, r.extra[0]) }
   assert.deepEqual(r.extra, [])
 })
+
+import { matchedWord } from '../interests'
+test('a keyword stem is shown as the whole word it matched', () => {
+  assert.equal(matchedWord(' built a prototype in figma ', 'prototyp'), 'prototype')
+  assert.equal(matchedWord(' ran prototyping sessions ', 'prototyp'), 'prototyping')
+})

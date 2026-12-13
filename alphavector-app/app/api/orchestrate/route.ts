@@ -8,11 +8,18 @@ import { computeCareerAlpha } from '@/lib/career-alpha'
 import { growthAgent, fallbackGrowth } from '@/lib/growth-agent'
 import { saveWorkingRun } from '@/lib/analysis-store'
 import { getSession } from '@/lib/auth'
-import { friendlyProviderError } from '@/lib/router'
+import { friendlyProviderError, withProviderTrace } from '@/lib/router'
+import { qualityOf, alertLiteAnalysis } from '@/lib/ops-alert'
 import { normalizeExtracted } from '@/lib/extracted-shape'
 import type { ExtractedCareerData } from '@/types/wingspan'
 
 export const maxDuration = 300
+
+// The agent team gets this long. After it, the single-call analysis still has time to finish
+// inside maxDuration, so the person always gets a result instead of a killed function.
+const AGENT_DEADLINE_MS = 175_000
+const deadline = <T,>(p: Promise<T>, ms: number): Promise<T> =>
+  Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`Agent team did not finish within ${Math.round(ms / 1000)}s (timed out)`)), ms))])
 
 const LABELS = {
   aggregator: 'Reading your evidence…',
@@ -39,7 +46,9 @@ export async function POST(req: NextRequest) {
         controller.enqueue(encoder.encode(`event: ${type}\ndata: ${JSON.stringify({ type, ...payload })}\n\n`))
       try {
         const startedAt = Date.now()
+        const { value: result, providers } = await withProviderTrace(async () => {
         try {
+          const agentsDone = deadline((async () => {
           const run = await runAgents(data, interests, (id, status, note) => {
             send('agent', { id, status, label: LABELS[id], note })
           })
@@ -58,8 +67,11 @@ export async function POST(req: NextRequest) {
             ? { plan: growthR.value.g, ms: growthR.value.ms }
             : (console.error('Growth Planner failed, using catalog fallback:', growthR.reason), send('agent', { id: 'growth', status: 'error', label: LABELS.growth, note: 'Fell back to topic-matched resources' }), { plan: fallbackGrowth(bets), ms: null })
 
+          return { run, bets, out, outMs: outR.value.ms, growth }
+          })(), AGENT_DEADLINE_MS)
+          const { run, bets, out, outMs, growth } = await agentsDone
           const careerAlpha = toCareerAlpha(out, run, data, interests)
-          const deepAnalysis = buildDeepAnalysis(run, out, outR.value.ms, growth)
+          const deepAnalysis = buildDeepAnalysis(run, out, outMs, growth)
 
           if (session) {
             // Best effort: a storage problem must never cost the person their result.
@@ -69,13 +81,17 @@ export async function POST(req: NextRequest) {
               { durationMs: Date.now() - startedAt },
             ).catch((e) => console.error('Could not store analysis run:', e))
           }
-          send('complete', { careerAlpha, observations: careerAlpha.observations, deepAnalysis, bets, growth: { gaps: growth.plan.gaps, resources: growth.plan.resources } })
+          return { payload: { careerAlpha, observations: careerAlpha.observations, deepAnalysis, bets, growth: { gaps: growth.plan.gaps, resources: growth.plan.resources } }, fellBack: false }
         } catch (agentErr) {
           console.error('Agent pipeline failed, falling back to single-call Career Alpha:', agentErr)
           send('agent', { id: 'fallback', status: 'start', label: 'Taking a simpler route…' })
           const careerAlpha = await computeCareerAlpha(data, interests)
-          send('complete', { careerAlpha, observations: careerAlpha.observations ?? [], deepAnalysis: null, bets: null })
+          return { payload: { careerAlpha, observations: careerAlpha.observations ?? [], deepAnalysis: null, bets: null }, fellBack: true }
         }
+        })
+        const analysis = qualityOf(providers, result.fellBack ? ['Agent team did not finish; single-call analysis used'] : [])
+        if (analysis.tier === 'lite') await alertLiteAnalysis({ route: 'orchestrate', reasons: analysis.reasons, userId: session?.userId })
+        send('complete', { ...result.payload, analysis })
       } catch (err) {
         console.error('Orchestrate error:', err)
         send('error', { error: friendlyProviderError(err) })

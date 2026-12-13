@@ -1,7 +1,9 @@
 // app/api/blueprint/route.ts
 import { NextRequest } from 'next/server'
 import { streamBlueprint } from '@/lib/claude'
-import { friendlyProviderError } from '@/lib/router'
+import { friendlyProviderError, withProviderTrace, providersSoFar } from '@/lib/router'
+import { qualityOf, alertLiteAnalysis } from '@/lib/ops-alert'
+import { getSession } from '@/lib/auth'
 import { ValidatedCareerData, CareerAlphaIntelligence } from '@/types/wingspan'
 import { mockBlueprint } from '@/lib/mock-data'
 
@@ -56,17 +58,28 @@ export async function POST(req: NextRequest) {
   if (!careerAlpha) {
     return new Response('careerAlpha is required', { status: 400 })
   }
+  const session = await getSession().catch(() => null)
   const encoder = new TextEncoder()
 
   const stream = new ReadableStream({
     async start(controller) {
       try {
-        for await (const event of streamBlueprint(validatedData, careerAlpha, bets, growth)) {
-          // 'ping' events are keepalives — still send them so the connection stays open
-          // but update percentage so the client's progress bar moves
-          const line = `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`
-          controller.enqueue(encoder.encode(line))
-        }
+        await withProviderTrace(async () => {
+          for await (const event of streamBlueprint(validatedData, careerAlpha, bets, growth)) {
+            // 'ping' events are keepalives — still send them so the connection stays open
+            // but update percentage so the client's progress bar moves
+            let out: object = event
+            if (event.type === 'complete') {
+              // Which models wrote this Blueprint: a backup model means the lighter analysis.
+              const analysis = qualityOf(providersSoFar())
+              if (analysis.tier === 'lite') {
+                await alertLiteAnalysis({ route: 'blueprint', reasons: analysis.reasons, userId: session?.userId })
+              }
+              out = { ...event, analysis }
+            }
+            controller.enqueue(encoder.encode(`event: ${event.type}\ndata: ${JSON.stringify(out)}\n\n`))
+          }
+        })
       } catch (err) {
         console.error('Blueprint error:', err)
         const errLine = `event: error\ndata: ${JSON.stringify({ type: 'error', error: friendlyProviderError(err) })}\n\n`

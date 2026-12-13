@@ -76,7 +76,35 @@ test('error logging keeps the status, and per-minute limits are skipped only bri
   assert.equal(deadForMs(daily), 15 * 60 * 1000)
 })
 
-test('a model that timed out is skipped for five minutes', () => {
+test('a model that timed out is skipped only briefly, so one slow reply does not push everyone onto backups', () => {
   const slow = new Error('[GoogleGenerativeAI Error]: Request aborted when fetching ...: This operation was aborted')
-  assert.equal(deadForMs(slow), 5 * 60 * 1000)
+  assert.equal(deadForMs(slow), 45 * 1000)
+})
+
+import { routeCall, withProviderTrace } from './router'
+import { qualityOf, mergeQuality } from './analysis-quality'
+
+test('with no backup keys, the real Gemini problem is reported instead of a Groq 401', async () => {
+  const saved = { g: process.env.GEMINI_API_KEY, q: process.env.GROQ_API_KEY, o: process.env.OPENROUTER_API_KEY }
+  delete process.env.GEMINI_API_KEY; delete process.env.GROQ_API_KEY; delete process.env.OPENROUTER_API_KEY
+  try {
+    await assert.rejects(routeCall('s', 'u', 'analysis', 64), /No Gemini key/)
+    await assert.rejects(routeCall('s', 'u', 'extraction', 64), /No Gemini key/)
+  } finally {
+    if (saved.g !== undefined) process.env.GEMINI_API_KEY = saved.g
+    if (saved.q !== undefined) process.env.GROQ_API_KEY = saved.q
+    if (saved.o !== undefined) process.env.OPENROUTER_API_KEY = saved.o
+  }
+})
+
+test('the provider trace is empty when nothing answered', async () => {
+  const { providers } = await withProviderTrace(async () => 1)
+  assert.deepEqual(providers, [])
+})
+
+test('only Gemini and a finished agent team count as the full analysis', () => {
+  assert.equal(qualityOf(['gemini']).tier, 'full')
+  assert.equal(qualityOf(['gemini', 'groq']).tier, 'lite')
+  assert.equal(qualityOf(['gemini'], ['Agent team did not finish']).tier, 'lite')
+  assert.deepEqual(mergeQuality({ tier: 'full', reasons: [] }, { tier: 'lite', reasons: ['x'] }), { tier: 'lite', reasons: ['x'] })
 })

@@ -11,6 +11,7 @@ import type { CareerAlphaIntelligence } from '@/types/wingspan'
 import type { DeepAnalysis } from '@/types/career-intelligence'
 import type { StudentPlan } from '@/lib/student/types'
 import { detectStudent } from '@/lib/student/detect'
+import type { AnalysisQuality } from '@/types/wingspan'
 
 const BLUEPRINT_LABELS: Record<string, string> = {
   timeline: 'Reconstructing your career timeline',
@@ -20,7 +21,15 @@ const BLUEPRINT_LABELS: Record<string, string> = {
   actions: 'Building your roadmap and actions',
 }
 
-interface Checkpoint { key: string; careerAlpha: CareerAlphaIntelligence; deepAnalysis: DeepAnalysis | null; bets: unknown[] | null; growth: unknown }
+interface Checkpoint { key: string; careerAlpha: CareerAlphaIntelligence; deepAnalysis: DeepAnalysis | null; bets: unknown[] | null; growth: unknown; analysis?: AnalysisQuality | null }
+
+const isQuality = (v: unknown): v is AnalysisQuality =>
+  !!v && typeof v === 'object' && ((v as AnalysisQuality).tier === 'full' || (v as AnalysisQuality).tier === 'lite') && Array.isArray((v as AnalysisQuality).reasons)
+const merge = (a: AnalysisQuality | null, b: AnalysisQuality | null): AnalysisQuality | null => {
+  if (!a && !b) return null
+  const reasons = [...new Set([...(a?.reasons ?? []), ...(b?.reasons ?? [])])]
+  return { tier: reasons.length || a?.tier === 'lite' || b?.tier === 'lite' ? 'lite' : 'full', reasons }
+}
 let checkpoint: Checkpoint | null = null
 const STORE = 'alphavector.analysis.checkpoint'
 
@@ -116,6 +125,7 @@ export async function runCareerPipeline(
     let deepAnalysis: DeepAnalysis | null = saved?.deepAnalysis ?? null
     let bets: unknown[] | null = saved?.bets ?? null
     let growth: unknown = saved?.growth ?? null
+    let analysis: AnalysisQuality | null = saved?.analysis ?? null
     if (saved) {
       activity({ source: 'system', status: 'info', label: 'Resuming from your saved analysis', detail: 'The agent steps already finished, so only the Blueprint is being written again.' })
       dispatch({ type: 'SET_CAREER_ALPHA', data: saved.careerAlpha })
@@ -142,13 +152,14 @@ export async function runCareerPipeline(
           deepAnalysis = (event.deepAnalysis as DeepAnalysis | null) ?? null
           bets = Array.isArray(event.bets) ? (event.bets as unknown[]) : null
           growth = event.growth ?? null
+          analysis = isQuality(event.analysis) ? event.analysis : null
         } else if (event.type === 'error') {
           throw new Error(String(event.error ?? 'Career analysis failed'))
         }
       })
       if (!careerAlpha) throw new Error('The analysis ended before a result was received. Please try again.')
     dispatch({ type: 'SET_CAREER_ALPHA', data: careerAlpha })
-    saveCheckpoint({ key, careerAlpha, deepAnalysis, bets, growth })
+    saveCheckpoint({ key, careerAlpha, deepAnalysis, bets, growth, analysis })
     }
     const ca = careerAlpha as CareerAlphaIntelligence
     activity({ source: 'orchestrator', status: 'info', label: 'Recommendation formed', detail: ca.synthesis })
@@ -176,7 +187,8 @@ export async function runCareerPipeline(
         dispatch({ type: 'ADD_OBSERVATION', text: event.text as string })
       } else if (event.type === 'complete') {
         dispatch({ type: 'SET_VALIDATED_DATA', data: validatedData })
-        dispatch({ type: 'SET_BLUEPRINT_BACKGROUND', blueprint: { ...(event.blueprint as object), careerAlpha, ...(deepAnalysis ? { deepAnalysis } : {}) } as Blueprint })
+        const analysisQuality = merge(analysis, isQuality(event.analysis) ? event.analysis : null)
+        dispatch({ type: 'SET_BLUEPRINT_BACKGROUND', blueprint: { ...(event.blueprint as object), careerAlpha, ...(deepAnalysis ? { deepAnalysis } : {}), ...(analysisQuality ? { analysisQuality } : {}) } as Blueprint })
         activity({ source: 'blueprint', status: 'done', label: 'Your Blueprint is ready' })
         completed = true
         checkpoint = null

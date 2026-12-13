@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { X, Loader2 } from 'lucide-react'
 import { notifyAuthChanged } from '@/lib/use-auth'
+import { useGoogleSignIn } from '@/lib/use-auth-providers'
 
 type AuthMode = 'signup' | 'login'
 
@@ -13,6 +14,7 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const googleReady = useGoogleSignIn()
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -35,8 +37,15 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
     finally { setLoading(false) }
   }
 
-  function handleGoogle() {
-    window.location.href = `/api/auth/google?redirect=${encodeURIComponent(window.location.pathname)}`
+  // The endpoint answers with the Google URL as JSON; it must be fetched, not navigated to.
+  async function handleGoogle() {
+    setError('')
+    try {
+      const res = await fetch(`/api/auth/google?redirect=${encodeURIComponent(window.location.pathname)}`)
+      const data = await res.json().catch(() => ({})) as { url?: string; error?: string }
+      if (!res.ok || !data.url) { setError(data.error ?? 'Google sign-in is not available right now. Please use your email instead.'); return }
+      window.location.href = data.url
+    } catch { setError('Network error. Please try again.') }
   }
 
   return (
@@ -101,6 +110,7 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
           </button>
         </form>
 
+{googleReady && (<>
         {/* Divider */}
         <div className="flex items-center gap-3">
           <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.08)' }} />
@@ -120,6 +130,7 @@ export function AuthModal({ onClose, onSuccess }: { onClose: () => void; onSucce
           </svg>
           Continue with Google
         </button>
+        </>)}
 
         {/* Toggle */}
         <p className="text-xs text-center" style={{ color: 'rgba(255,255,255,0.3)' }}>

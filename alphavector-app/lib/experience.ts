@@ -43,6 +43,7 @@ export function groundingRules(f: ExperienceFacts, interests: string[]): string 
 - Years of professional experience: ${f.years}
 - Most recent role: ${f.latestRole || 'unknown'}${f.latestCompany ? ` at ${f.latestCompany}` : ''}
 - Seniority band: ${f.seniority}${f.leadershipSignals ? ' (has held lead/manager/director-level titles)' : ''}
+- Describe the person's work only with what their roles and projects actually say. Never add goals, outcomes or metrics they did not state (for example "optimising conversion" or "lifting engagement 20%" when the source only says they redesigned a flow).
 
 DIRECTION RULES:
 1. Every recommended path title must be a real, recognisable job title that companies hire for today (e.g. "VP of Design", "Head of Product Design", "Design Director, AI Products"). Never invent jargon titles.

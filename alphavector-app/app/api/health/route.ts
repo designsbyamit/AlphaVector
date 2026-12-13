@@ -19,6 +19,15 @@ export async function GET() {
   results.GEMINI_MODELS = geminiModelChain().join(' → ')
   results.OPENROUTER_KEY = process.env.OPENROUTER_API_KEY ? 'set' : 'MISSING'
   results.GOOGLE_ID = process.env.GOOGLE_CLIENT_ID ? 'set' : 'MISSING'
+  results.RESEND_KEY = process.env.RESEND_API_KEY ? 'set' : 'MISSING'
+  results.OPS_ALERT_WEBHOOK = process.env.OPS_ALERT_WEBHOOK_URL ? 'set' : 'MISSING'
+  try {
+    const { liteAnalysisStatus } = await import('@/lib/ops-alert')
+    const lite = await liteAnalysisStatus()
+    results.LITE_ANALYSIS_24H = String(lite.last24h)
+    results.LITE_ANALYSIS_LAST = lite.lastAt ?? 'never'
+    results.OPS_ALERT_LAST = lite.lastAlertAt ?? 'never'
+  } catch (e) { results.LITE_ANALYSIS_24H = 'unknown: ' + String(e).slice(0, 80) }
 
   // NOTE: no live API calls here — use /api/health?test=1 for live testing
   const { searchParams } = new URL('https://x.x?' + (process.env.NODE_ENV ?? ''))
