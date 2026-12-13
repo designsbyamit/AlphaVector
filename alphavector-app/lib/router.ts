@@ -26,19 +26,36 @@ function getGroq() {
 // ── Which providers answered this request ──────────────────────────────────
 // Gemini is the deep-analysis engine. When a request had to use a backup model, the result is a
 // lighter analysis: the routes read this trace to tell the person and to alert the owner.
-const trace = new AsyncLocalStorage<Set<Provider>>()
+/** Tokens one AI call used, so cost per Blueprint can be measured. */
+export interface CallUsage { label: string; provider: Provider; model: string; input: number; output: number; thoughts: number }
+interface Trace { providers: Set<Provider>; usage: CallUsage[] }
+const trace = new AsyncLocalStorage<Trace>()
 
-function record(p: Provider) { trace.getStore()?.add(p) }
+function record(p: Provider) { trace.getStore()?.providers.add(p) }
+function recordUsage(u: CallUsage) { trace.getStore()?.usage.push(u) }
 
-/** Run fn and report every provider that answered a call inside it. */
-export async function withProviderTrace<T>(fn: () => Promise<T>): Promise<{ value: T; providers: Provider[] }> {
-  const used = new Set<Provider>()
-  const value = await trace.run(used, fn)
-  return { value, providers: [...used] }
+/** A short label for a call: the agent's name from its system prompt ("Aggregator Agent v0.2"). */
+export function labelOf(system = ''): string {
+  const m = system.match(/You are (?:an? )?(.{3,60}?)(?:\.\s|\.$|,|\n| -)/)
+  return (m?.[1] ?? system.slice(0, 40)).trim()
+}
+
+type GeminiUsage = { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number } | undefined
+function recordGemini(label: string, model: string, u: GeminiUsage) {
+  recordUsage({ label, provider: 'gemini', model, input: u?.promptTokenCount ?? 0, output: u?.candidatesTokenCount ?? 0, thoughts: u?.thoughtsTokenCount ?? 0 })
+}
+
+/** Run fn and report every provider that answered a call inside it, and the tokens each call used. */
+export async function withProviderTrace<T>(fn: () => Promise<T>): Promise<{ value: T; providers: Provider[]; usage: CallUsage[] }> {
+  const t: Trace = { providers: new Set(), usage: [] }
+  const value = await trace.run(t, fn)
+  return { value, providers: [...t.providers], usage: t.usage }
 }
 
 /** The providers used so far inside the current withProviderTrace call. */
-export function providersSoFar(): Provider[] { return [...(trace.getStore() ?? [])] }
+export function providersSoFar(): Provider[] { return [...(trace.getStore()?.providers ?? [])] }
+/** The token usage so far inside the current withProviderTrace call. */
+export function usageSoFar(): CallUsage[] { return [...(trace.getStore()?.usage ?? [])] }
 
 async function callOpenRouter(messages: ChatMessage[], model = 'deepseek/deepseek-chat', maxTokens = 4096): Promise<string> {
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -107,6 +124,15 @@ export function qualityModel(env: Record<string, string | undefined> = process.e
   return firstLine(env.GEMINI_QUALITY_MODEL) || 'gemini-3.8-flash'
 }
 
+/** Model for simple, structured steps (sorting evidence, planning resources): cheaper and faster. */
+export function lightModel(env: Record<string, string | undefined> = process.env): string {
+  return firstLine(env.GEMINI_LIGHT_MODEL) || 'gemini-3.5-flash-lite'
+}
+
+// Gemini 3 accepts a thinking level. If a model ever rejects the field, it is dropped for good.
+let thinkingSupported = true
+const isThinkingError = (e: unknown) => /thinking/i.test(e instanceof Error ? e.message : String(e)) && /\b400\b|invalid|unknown|not supported/i.test(e instanceof Error ? e.message : String(e))
+
 function liveModels(prefer?: string): string[] {
   const now = Date.now()
   const chain = prefer ? [...new Set([prefer, ...geminiModelChain()])] : geminiModelChain()
@@ -138,11 +164,22 @@ function markDead(model: string, e: unknown) {
 
 type GeminiPart = { text: string } | { inlineData: { mimeType: string; data: string } }
 
+export interface GenOptions {
+  prefer?: string
+  firstTimeoutMs?: number
+  budgetMs?: number
+  /** Ask for a JSON reply (no fences, no prose): fewer parse failures and retries. */
+  json?: boolean
+  /** light = less thinking. Thinking tokens are billed as output, the expensive side. */
+  thinking?: 'low' | 'high'
+  label?: string
+}
+
 /** Try each Gemini model in turn. Throws the last error if every model fails. */
 export async function generateWithGemini(
   parts: GeminiPart[],
   systemInstruction?: string,
-  opts: { prefer?: string; firstTimeoutMs?: number; budgetMs?: number } = {},
+  opts: GenOptions = {},
 ): Promise<string> {
   const key = keyOf('GEMINI_API_KEY')
   if (!key) throw new Error('No Gemini key')
@@ -150,15 +187,33 @@ export async function generateWithGemini(
   let lastErr: unknown = new Error('No Gemini model configured')
   const deadline = Date.now() + (opts.budgetMs ?? GEMINI_TOTAL_BUDGET_MS)
   const models = liveModels(opts.prefer)
+  const label = opts.label ?? labelOf(systemInstruction)
   for (const model of models) {
     const remaining = deadline - Date.now()
     if (remaining < 8_000) { lastErr = lastErr instanceof Error && /timed out|abort/i.test(lastErr.message) ? lastErr : new Error('Gemini time budget exhausted (timed out)'); break }
-    try {
-      const m = genAI.getGenerativeModel(systemInstruction ? { model, systemInstruction } : { model }, { timeout: Math.min(model === models[0] && opts.firstTimeoutMs ? opts.firstTimeoutMs : GEMINI_TIMEOUT_MS, remaining) })
+    const generationConfig: Record<string, unknown> = {}
+    if (opts.json) generationConfig.responseMimeType = 'application/json'
+    if (opts.thinking && thinkingSupported) generationConfig.thinkingConfig = { thinkingLevel: opts.thinking }
+    const timeout = Math.min(model === models[0] && opts.firstTimeoutMs ? opts.firstTimeoutMs : GEMINI_TIMEOUT_MS, remaining)
+    const run = async (config: Record<string, unknown>) => {
+      const m = genAI.getGenerativeModel({ model, ...(systemInstruction ? { systemInstruction } : {}), ...(Object.keys(config).length ? { generationConfig: config as never } : {}) }, { timeout })
       const result = await m.generateContent(parts)
       const text = result.response.text()
       record('gemini')
+      recordGemini(label, model, result.response.usageMetadata as GeminiUsage)
       return text
+    }
+    try {
+      try {
+        return await run(generationConfig)
+      } catch (e) {
+        if (!('thinkingConfig' in generationConfig) || !isThinkingError(e)) throw e
+        thinkingSupported = false
+        console.warn('Gemini rejected thinkingConfig; continuing without it:', errorTail(e, 160))
+        const { thinkingConfig: _drop, ...rest } = generationConfig
+        void _drop
+        return await run(rest)
+      }
     } catch (e) {
       lastErr = e
       if (!isRetryableProviderError(e)) throw e
@@ -168,10 +223,22 @@ export async function generateWithGemini(
   throw lastErr
 }
 
-async function callGemini(systemPrompt: string, userPrompt: string, task: RouterTask): Promise<string> {
+/**
+ * deep: main model, full thinking (judgement calls). lean: main model, low thinking (structured
+ * planning). light: cheaper model, low thinking (sorting and extraction).
+ */
+export interface RouteOptions { json?: boolean; effort?: 'light' | 'lean' | 'deep' }
+
+async function callGemini(systemPrompt: string, userPrompt: string, task: RouterTask, o: RouteOptions = {}): Promise<string> {
   const judgement = task === 'analysis' || task === 'blueprint'
+  if (o.effort === 'light') {
+    return generateWithGemini([{ text: userPrompt }], systemPrompt, { prefer: lightModel(), json: o.json, thinking: 'low', firstTimeoutMs: 60_000, budgetMs: JUDGEMENT_TOTAL_BUDGET_MS })
+  }
+  if (o.effort === 'lean') {
+    return generateWithGemini([{ text: userPrompt }], systemPrompt, { prefer: qualityModel(), json: o.json, thinking: 'low', firstTimeoutMs: JUDGEMENT_FIRST_TIMEOUT_MS, budgetMs: JUDGEMENT_TOTAL_BUDGET_MS })
+  }
   return generateWithGemini([{ text: userPrompt }], systemPrompt,
-    judgement ? { prefer: qualityModel(), firstTimeoutMs: JUDGEMENT_FIRST_TIMEOUT_MS, budgetMs: JUDGEMENT_TOTAL_BUDGET_MS } : {})
+    judgement ? { prefer: qualityModel(), firstTimeoutMs: JUDGEMENT_FIRST_TIMEOUT_MS, budgetMs: JUDGEMENT_TOTAL_BUDGET_MS, json: o.json } : { json: o.json })
 }
 
 async function callGroq(systemPrompt: string, userPrompt: string, maxTokens: number): Promise<string> {
@@ -185,6 +252,7 @@ async function callGroq(systemPrompt: string, userPrompt: string, maxTokens: num
     ],
   })
   record('groq')
+  recordUsage({ label: labelOf(systemPrompt), provider: 'groq', model: response.model ?? 'groq', input: response.usage?.prompt_tokens ?? 0, output: response.usage?.completion_tokens ?? 0, thoughts: 0 })
   return response.choices[0]?.message?.content ?? '{}'
 }
 
@@ -237,7 +305,8 @@ export async function routeCall(
   systemPrompt: string,
   userPrompt: string,
   task: RouterTask = 'analysis',
-  maxTokens = 4096
+  maxTokens = 4096,
+  opts: RouteOptions = {},
 ): Promise<string> {
   // Extraction prefers Groq (fast, cheap) when it is configured, and uses Gemini otherwise.
   if (task === 'extraction' && hasGroq()) {
@@ -250,7 +319,7 @@ export async function routeCall(
 
   // Analysis/blueprint: Gemini model chain → OpenRouter/DeepSeek → Groq
   try {
-    return await callGemini(systemPrompt, userPrompt, task)
+    return await callGemini(systemPrompt, userPrompt, task, task === 'extraction' ? { ...opts, effort: opts.effort ?? 'light' } : opts)
   } catch (e) {
     if (!isRetryableProviderError(e) && !String(e).includes('No Gemini key')) throw e
     console.warn('All Gemini models unavailable, trying backup models:', errorTail(e, 160))
@@ -264,6 +333,7 @@ export async function routeCall(
 export async function* routeStream(
   systemPrompt: string,
   userPrompt: string,
+  opts: { json?: boolean } = {},
 ): AsyncGenerator<string> {
   const geminiKey = keyOf('GEMINI_API_KEY')
   let geminiErr: unknown = new Error('No Gemini key')
@@ -274,12 +344,13 @@ export async function* routeStream(
     for (const model of liveModels(qualityModel())) {
       let yielded = false
       try {
-        const geminiModel = genAI.getGenerativeModel({ model, systemInstruction: systemPrompt }, { timeout: 120_000 })
+        const geminiModel = genAI.getGenerativeModel({ model, systemInstruction: systemPrompt, ...(opts.json ? { generationConfig: { responseMimeType: 'application/json' } } : {}) }, { timeout: 120_000 })
         const stream = await geminiModel.generateContentStream(userPrompt)
         for await (const chunk of stream.stream) {
           const text = chunk.text()
           if (text) { if (!yielded) record('gemini'); yielded = true; yield text }
         }
+        recordGemini(labelOf(systemPrompt) || 'Blueprint', model, (await stream.response).usageMetadata as GeminiUsage)
         return
       } catch (e) {
         // Once text has gone out we can't restart on another model without duplicating it.

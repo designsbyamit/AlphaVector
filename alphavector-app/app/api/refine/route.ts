@@ -58,7 +58,7 @@ pathway fields must still match a futurePaths title.`,
       return NextResponse.json({ error: `Unknown section: ${section}` }, { status: 400 })
     }
 
-    const text = await routeCall(SYSTEM, prompt, 'refine', 8192)
+    const text = await routeCall(SYSTEM, prompt, 'refine', 8192, { json: true, effort: 'lean' })
     const refined = JSON.parse(extractJsonObject(text))
 
     return NextResponse.json({ refined })

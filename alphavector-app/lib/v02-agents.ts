@@ -9,7 +9,31 @@ import type { CareerDirectionDraft } from '@/lib/agent-contracts'
 
 const json = (s:string) => JSON.parse(s.replace(/^\`\`\`(?:json)?\n?/m,'').replace(/\n?\`\`\`$/m,'').trim())
 
-async function call(system:string, user:string, max=7000){ return json(await routeCall(system,user,'analysis',max)) }
+async function call(system:string, user:string, max=7000){ return json(await routeCall(system,user,'analysis',max,{json:true})) }
+/** Structured planning: main model with low thinking (thinking tokens are billed as output). */
+export async function leanCall(system:string, user:string, max=7000){ return json(await routeCall(system,user,'analysis',max,{json:true,effort:'lean'})) }
+/** Sorting and extraction: cheaper model with low thinking. */
+export async function lightCall(system:string, user:string, max=7000){ return json(await routeCall(system,user,'analysis',max,{json:true,effort:'light'})) }
+
+/** Prompt payloads without empty fields or raw resume text: the same facts in fewer tokens. Ids stay, because later agents cite them. */
+export function compact<T>(v: T): T {
+ const walk = (x: unknown): unknown => {
+  if (Array.isArray(x)) return x.map(walk).filter((y) => y !== undefined)
+  if (x && typeof x === 'object') {
+   const out: Record<string, unknown> = {}
+   for (const [k, val] of Object.entries(x as Record<string, unknown>)) {
+    if (k === 'rawText' || k === 'confirmed') continue
+    const w = walk(val)
+    if (w === undefined || w === null || w === '' || (Array.isArray(w) && w.length === 0)) continue
+    if (typeof w === 'object' && !Array.isArray(w) && Object.keys(w as object).length === 0) continue
+    out[k] = w
+   }
+   return out
+  }
+  return x
+ }
+ return walk(v) as T
+}
 
 /** Summarise validation problems compactly enough to hand back to the model. */
 export function describeIssues(err: unknown): string {
@@ -37,13 +61,13 @@ export async function callValidated<T>(system:string, user:string, parse:(out:un
 
 export async function aggregatorAgent(data:ExtractedCareerData, interests:string[]):Promise<EvidenceGraph>{
  const system = `You are Aggregator Agent v0.2. Extract evidence, never recommend careers. Build an evidence graph. Distinguish observed evidence from inference. Do not invent metrics, projects, dates or outcomes. Evidence strength hierarchy: measurable business impact 100, measurable product impact 95, shipped transformation 90, successful project 80, repeated ownership 70, participation 50, claimed experience 35. Important capabilities need recurrence across contexts. Include uncertainties and contradictions. Return only JSON matching the requested structure.`
- const user = `Career data: ${JSON.stringify(data)}\nInterests: ${JSON.stringify(interests)}\nBuild version 0.2 EvidenceGraph with evidence, inferred capabilities, recurring patterns, uncertainties, contradictions and constraints.\nReturn exactly this JSON structure: {"version":"0.2","evidence":[{"id":string,"sourceType":string,"sourceId":string,"statement":string,"category":string,"strength":0-100,"recency":0-100,"specificity":0-100,"reliability":0-100,"startDate":string,"endDate":string,"entities":string[],"capabilities":string[],"supports":string[],"contradicts":string[],"confidence":0-1}],"capabilities":[{"id":string,"name":string,"capabilityType":"core"|"transferable"|"distinctive"|"domain"|"leadership"|"strategic"|"creative"|"collaboration","level":0-100,"evidenceIds":string[],"recurrence":number,"confidence":0-1,"rationale":string}],"patterns":string[],"uncertainties":string[],"contradictions":string[],"constraints":string[],"confidence":0-1}. Every evidence item needs id, sourceType, statement, category and all four 0-100 scores. startDate, endDate and sourceId may be omitted.`
- return callValidated(system,user,(o)=>evidenceGraphSchema.parse(o) as unknown as EvidenceGraph)
+ const user = `Career data: ${JSON.stringify(compact(data))}\nInterests: ${JSON.stringify(interests)}\nBuild version 0.2 EvidenceGraph with evidence, inferred capabilities, recurring patterns, uncertainties, contradictions and constraints.\nReturn exactly this JSON structure: {"version":"0.2","evidence":[{"id":string,"sourceType":string,"sourceId":string,"statement":string,"category":string,"strength":0-100,"recency":0-100,"specificity":0-100,"reliability":0-100,"startDate":string,"endDate":string,"entities":string[],"capabilities":string[],"supports":string[],"contradicts":string[],"confidence":0-1}],"capabilities":[{"id":string,"name":string,"capabilityType":"core"|"transferable"|"distinctive"|"domain"|"leadership"|"strategic"|"creative"|"collaboration","level":0-100,"evidenceIds":string[],"recurrence":number,"confidence":0-1,"rationale":string}],"patterns":string[],"uncertainties":string[],"contradictions":string[],"constraints":string[],"confidence":0-1}. Every evidence item needs id, sourceType, statement, category and all four 0-100 scores. startDate, endDate and sourceId may be omitted.`
+ return callValidated(system,user,(o)=>evidenceGraphSchema.parse(o) as unknown as EvidenceGraph,7000,lightCall)
 }
 
 export async function careerAlphaAgent(graph:EvidenceGraph, data:ExtractedCareerData, interests:string[], grounding=''):Promise<CareerDNA>{
  const system = `You are Career Alpha Agent v0.2. Analyze only internal/past evidence plus stated interests. Do not use current market information or recommend a career direction. Distinguish Current identity, Emerging identity, and Underlying capability. Seniority is not capability maturity. A stated interest without behavioural evidence is an interest signal, not a demonstrated strength. Return only JSON.`
- const user = `${grounding ? grounding.split('\n\nDIRECTION RULES')[0] + '\n\n' : ''}EvidenceGraph: ${JSON.stringify(graph)}\nSource timeline: ${JSON.stringify(data.timeline)}\nProjects: ${JSON.stringify(data.projects)}\nSkills: ${JSON.stringify(data.skills)}\nInterests: ${JSON.stringify(interests)}\nCreate CareerDNA v0.2 with strongest/transferable/distinctive capabilities, patterns, trajectory, maturity, deep interest signals, constraints and confidence.\nReturn exactly this JSON structure: {"version":"0.2","currentIdentity":string,"emergingIdentity":string[],"underlyingCapabilities":string[],"strongestCapabilities":[{"name":string,"score":0-100,"evidenceIds":string[],"confidence":0-1,"rationale":string}],"transferableCapabilities":[{"name":string,"score":0-100,"evidenceIds":string[],"confidence":0-1,"rationale":string}],"distinctiveStrengths":[{"name":string,"score":0-100,"evidenceIds":string[],"confidence":0-1,"rationale":string}],"workingPatterns":string[],"problemSolvingPatterns":string[],"leadershipPatterns":string[],"domainExpertise":string[],"strategicMaturity":string,"creativePatterns":string[],"collaborationPatterns":string[],"careerTrajectory":string,"capabilityMaturity":string,"deepInterestSignals":string[],"constraints":string[],"confidence":0-1}.`
+ const user = `${grounding ? grounding.split('\n\nDIRECTION RULES')[0] + '\n\n' : ''}EvidenceGraph: ${JSON.stringify(compact(graph))}\nSource timeline: ${JSON.stringify(compact(data.timeline))}\nProjects: ${JSON.stringify(compact(data.projects))}\nSkills: ${JSON.stringify(data.skills)}\nInterests: ${JSON.stringify(interests)}\nCreate CareerDNA v0.2 with strongest/transferable/distinctive capabilities, patterns, trajectory, maturity, deep interest signals, constraints and confidence.\nReturn exactly this JSON structure: {"version":"0.2","currentIdentity":string,"emergingIdentity":string[],"underlyingCapabilities":string[],"strongestCapabilities":[{"name":string,"score":0-100,"evidenceIds":string[],"confidence":0-1,"rationale":string}],"transferableCapabilities":[{"name":string,"score":0-100,"evidenceIds":string[],"confidence":0-1,"rationale":string}],"distinctiveStrengths":[{"name":string,"score":0-100,"evidenceIds":string[],"confidence":0-1,"rationale":string}],"workingPatterns":string[],"problemSolvingPatterns":string[],"leadershipPatterns":string[],"domainExpertise":string[],"strategicMaturity":string,"creativePatterns":string[],"collaborationPatterns":string[],"careerTrajectory":string,"capabilityMaturity":string,"deepInterestSignals":string[],"constraints":string[],"confidence":0-1}.`
  return callValidated(system,user,(o)=>careerDNASchema.parse(o) as unknown as CareerDNA)
 }
 
@@ -92,9 +116,17 @@ export function canonicalizeDrafts(draft: CareerDirectionDraft, seniority: Exper
  return { draft: { candidates: kept }, notes }
 }
 
+/** The market as the direction generator needs it: scores, thesis, risks and evidence lines, without URLs and metadata. */
+function slimMarket(m: MarketGraph) {
+ return {
+  directions: m.directions.map((d) => ({ name: d.name, demand: d.currentDemand, momentum: d.momentum, future: d.futurePotential, resilience: d.resilience, thesis: d.futureThesis, risks: d.invalidationRisks, growing: d.growingCapabilities, declining: d.decliningCapabilities, evidence: d.evidence.map((e) => `${e.signal} (${e.source}, ${e.observedAt})`) })),
+  capabilityRequirements: m.capabilityRequirements,
+ }
+}
+
 export async function careerDirectionGenerator(dna:CareerDNA, market:MarketGraph, grounding='', seniority: ExperienceFacts['seniority'] | null = null, currentRole=''):Promise<CareerMap>{
  const system=`You are Career Direction Generator v0.2, the decision agent. Do not re-parse resumes and do not independently research markets. Consume CareerDNA and MarketGraph only. Generate 10-14 meaningfully different candidate directions: genuinely different kinds of work (different base job titles), not several names for the same job. Every direction MUST be named with a real job title from the allowed list, optionally with a short focus ("Head of Design, AI Products"). For each, give honest 0-100 sub-scores. Do not compute final scores and do not choose Safe, Growth or Bold; the application does both deterministically. Experience sub-scores must come from demonstrated evidence in CareerDNA. Market sub-scores must come from MarketGraph, never from hype, and must include risk: how exposed this direction is to automation, hype, oversupply or decline (use the MarketGraph invalidation risks and resilience). Interest sub-scores must keep stated interest separate from behavioural evidence. Demand alone must not make a direction look good for this person. Weak evidence should lower the evidence confidence, not erase the possibility. Every candidate must answer why this person, why this direction, why now. Return only JSON.`
- const user=`${grounding ? grounding + '\n\n' : ''}${seniority ? titleCatalogPrompt(seniority) + '\n\n' : ''}${currentRole ? `CURRENT ROLE: ${currentRole}. Every direction must be at or above this level (a lateral move is fine); off-ladder roles (principal IC, consultant, partner, founder, educator) are allowed.\n\n` : ''}CareerDNA: ${JSON.stringify(dna)}\nMarketGraph: ${JSON.stringify(market)}\nReturn JSON of the form {"candidates":[{"direction":string,"experience":{"capability":0-100,"project":0-100,"transferable":0-100,"context":0-100,"recency":0-100},"market":{"demand":0-100,"growth":0-100,"future":0-100,"adjacency":0-100,"relevance":0-100,"risk":0-100},"interest":{"direct":0-100,"behavioural":0-100,"stated":0-100,"curiosity":0-100,"adjacency":0-100},"capabilityDistance":0-100,"confidence":0-1,"risks":string[],"whyThisPerson":string,"whyNow":string,"evidenceIds":string[],"rationale":string}]}. market.risk is 0 for a very safe direction and 100 for one highly exposed to automation, hype or decline; "risks" names the 1-2 specific risks. capabilityDistance is 0 when the person already does this work and 100 for a completely different field. confidence is how well the evidence supports this specific direction.`
+ const user=`${grounding ? grounding + '\n\n' : ''}${seniority ? titleCatalogPrompt(seniority) + '\n\n' : ''}${currentRole ? `CURRENT ROLE: ${currentRole}. Every direction must be at or above this level (a lateral move is fine); off-ladder roles (principal IC, consultant, partner, founder, educator) are allowed.\n\n` : ''}CareerDNA: ${JSON.stringify(compact(dna))}\nMarketGraph: ${JSON.stringify(slimMarket(market))}\nReturn JSON of the form {"candidates":[{"direction":string,"experience":{"capability":0-100,"project":0-100,"transferable":0-100,"context":0-100,"recency":0-100},"market":{"demand":0-100,"growth":0-100,"future":0-100,"adjacency":0-100,"relevance":0-100,"risk":0-100},"interest":{"direct":0-100,"behavioural":0-100,"stated":0-100,"curiosity":0-100,"adjacency":0-100},"capabilityDistance":0-100,"confidence":0-1,"risks":string[],"whyThisPerson":string,"whyNow":string,"evidenceIds":string[],"rationale":string}]}. market.risk is 0 for a very safe direction and 100 for one highly exposed to automation, hype or decline; "risks" names the 1-2 specific risks. capabilityDistance is 0 when the person already does this work and 100 for a completely different field. confidence is how well the evidence supports this specific direction.`
  let attempt = 0
  let notes: string[] = []
  const draft=await callValidated(system,user,(o)=>{

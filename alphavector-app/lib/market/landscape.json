@@ -1,0 +1,438 @@
+{
+  "version": "2026-12-13",
+  "scannedAt": "2026-12-13",
+  "nextScanDue": "2026-12-20",
+  "scanCadence": "weekly",
+  "method": "Compiled from public research reports, recruitment and hiring indices, salary databases, employer job advertisements and employee-rating sites. Every score is an editorial judgement from the cited evidence (0-100), not a model output, and is reviewed at each scan. Glassdoor blocks automated reading, so employee-rating signals come from AmbitionBox and Indeed India instead.",
+  "regions": ["India", "Global"],
+  "bands": {
+    "student": "Student or graduate, no full-time role yet",
+    "early": "0 to 3 years",
+    "mid": "4 to 8 years",
+    "senior": "8 to 12 years, senior IC or lead",
+    "leader": "12+ years or manager, head and director roles"
+  },
+  "sources": [
+    { "id": "lenny-2026-late", "publisher": "Lenny's Newsletter (TrueUp and Live Data Technologies data)", "title": "State of the tech job market: late 2026", "url": "https://www.lennysnewsletter.com/i/224206488/takeaway-3-demand-for-designers-continues-to-hit-record-lows", "published": "2026-11-10", "type": "labour_market", "region": "Global", "reliability": 0.8 },
+    { "id": "figma-hiring-2026", "publisher": "Figma", "title": "Design hiring study 2026 (Why demand for designers is on the rise)", "url": "https://www.figma.com/reports/design-hiring-study-2026/", "published": "2026-02", "type": "industry", "region": "Global", "reliability": 0.65 },
+    { "id": "figma-sotd-2026", "publisher": "Figma", "title": "State of the Designer 2026", "url": "https://www.figma.com/reports/state-of-the-designer-2026/", "published": "2026-02-12", "type": "industry", "region": "Global", "reliability": 0.6 },
+    { "id": "nng-sou-2026", "publisher": "Nielsen Norman Group", "title": "State of UX 2026", "url": "https://www.nngroup.com/articles/state-of-ux-2026/", "published": "2026-01", "type": "research", "region": "Global", "reliability": 0.75 },
+    { "id": "wef-foj-2027", "publisher": "World Economic Forum", "title": "Future of Jobs Report 2027", "url": "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032", "published": "2026-12-03", "type": "research", "region": "Global", "reliability": 0.85 },
+    { "id": "wef-foj-2025", "publisher": "World Economic Forum", "title": "Future of Jobs Report 2025", "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/", "published": "2025-01-07", "type": "research", "region": "Global", "reliability": 0.85 },
+    { "id": "nasscom-zinnov-gcc-2026", "publisher": "Nasscom and Zinnov", "title": "India GCC landscape 2026 (reported by TechRepublic and Masai)", "url": "https://www.techrepublic.com/article/news-gcc-ai-cloud-hiring-apac-india/", "published": "2026-05-06", "type": "industry", "region": "India", "reliability": 0.85 },
+    { "id": "foundit-gcc-2026", "publisher": "foundit Insights Tracker", "title": "GCC hiring 2026 (reported by Business Today)", "url": "https://www.businesstoday.in/jobs/story/at-5-1-lakh-jobs-indias-global-capability-centre-hiring-boom-scales-new-peak-540328-2026-07-01", "published": "2026-07-01", "type": "labour_market", "region": "India", "reliability": 0.8 },
+    { "id": "foundit-nov-2026", "publisher": "foundit Insights Tracker", "title": "November 2026 and annual hiring trends 2026", "url": "https://letsdatascience.com/news/1-in-4-saas-jobs-in-india-ask-for-ai-skills-as-hiring-slips-f7734e99", "published": "2026-12-10", "type": "labour_market", "region": "India", "reliability": 0.8 },
+    { "id": "naukri-jobspeak-oct-2026", "publisher": "Naukri JobSpeak", "title": "White-collar hiring grows 14% in October 2026", "url": "https://www.naukri.com/blog/naukri-jobspeak-white-collar-hiring-grows-14-in-october-manufacturing-roles-lead/", "published": "2026-11-05", "type": "labour_market", "region": "India", "reliability": 0.85 },
+    { "id": "teamlease-gcc-2026", "publisher": "TeamLease Digital (reported by TechRepublic)", "title": "GCC hiring mix FY2026", "url": "https://www.techrepublic.com/article/news-gcc-ai-cloud-hiring-apac-india/", "published": "2026-06-09", "type": "labour_market", "region": "India", "reliability": 0.7 },
+    { "id": "it-services-fy27", "publisher": "IANS, Business Today, Free Press Journal", "title": "Top IT services headcount and fresher hiring FY26 to Q2 FY27", "url": "https://www.freepressjournal.in/business/indian-it-giants-add-14000-employees-in-q2", "published": "2026-10", "type": "employer", "region": "India", "reliability": 0.8 },
+    { "id": "inc42-q3-2026", "publisher": "Inc42", "title": "Indian Tech Startup Funding Report Q3 2026", "url": "https://inc42.com/buzz/startup-funding-crawls-up-5-yoy-to-2-2-bn-in-q3-2026-as-investors-get-picky/", "published": "2026-10", "type": "investment", "region": "India", "reliability": 0.75 },
+    { "id": "tracxn-9m-2026", "publisher": "Tracxn (reported by People Matters)", "title": "India Tech 9M 2026", "url": "https://www.peoplematters.in/amp/news/funding-and-investment/india-creates-six-new-unicorns-in-2026-as-tech-funding-rises-7percent-to-dollar103-billion-52319", "published": "2026-09", "type": "investment", "region": "India", "reliability": 0.75 },
+    { "id": "inc42-layoffs-2026", "publisher": "Inc42", "title": "A year of pink slips: startups and global tech trim teams in 2026", "url": "https://inc42.com/buzz/startup-workforce-reset-4000-jobs-gone-in-ai-adoption-business-resets-in-2026/", "published": "2026-12", "type": "industry", "region": "India", "reliability": 0.7 },
+    { "id": "agency-ai-2026", "publisher": "IndianTelevision.com (US BLS data)", "title": "AI has walked into the agency, and it wants the retainer", "url": "https://www.indiantelevision.com/mam/ai-has-walked-into-the-agency-and-it-wants-the-retainer/", "published": "2026-09", "type": "industry", "region": "Global", "reliability": 0.7 },
+    { "id": "accenture-song-2026", "publisher": "Accenture Song job advertisements and Forrester", "title": "Song design practice and Accenture headcount", "url": "https://www.forrester.com/blogs/five-questions-ahead-of-accentures-earnings-report-for-q4-2026/", "published": "2026-09", "type": "employer", "region": "Global", "reliability": 0.7 },
+    { "id": "bfsi-handigital-2026", "publisher": "Han Digital Solution (reported by Dataquest and YourStory)", "title": "India IT-BPM Talent Intelligence Report 2026", "url": "https://www.dqindia.com/news/bfsi-hiring-rises-as-ai-reshapes-indias-it-bpm-workforce-11882189", "published": "2026", "type": "labour_market", "region": "India", "reliability": 0.7 },
+    { "id": "bfsi-design-jobs-2026", "publisher": "Bank design job advertisements (IxDF, designproject.io)", "title": "Senior UX designer, bank-wide design system, Mumbai", "url": "https://designproject.io/jobs/hiring-senior-ux-designer-mumbai-at-2coms-yhiseu", "published": "2026-07-27", "type": "employer", "region": "India", "reliability": 0.55 },
+    { "id": "iit-id-health-2025", "publisher": "IIT Institute of Design", "title": "How are design roles evolving in healthcare?", "url": "https://id.iit.edu/story/jobs-for-designers-in-healthcare/", "published": "2025-09-24", "type": "research", "region": "Global", "reliability": 0.65 },
+    { "id": "ux4g-2026", "publisher": "UX4G, MeitY and Digital India Corporation", "title": "UX4G design system and government design job advertisements", "url": "https://dic.gov.in/jobs/senior-ui-ux-designer/", "published": "2026-09", "type": "government", "region": "India", "reliability": 0.8 },
+    { "id": "gds-2026", "publisher": "UK Government Digital Service job advertisements", "title": "Senior Service Designer, GDS (G7)", "url": "https://jobs.womenintech.co.uk/jobs/576027581-senior-service-designer-government-digital-service-g7-at-government-digital-data", "published": "2026-08-11", "type": "government", "region": "Global", "reliability": 0.75 },
+    { "id": "a11y-law-2026", "publisher": "Vskills and TransPerfect summaries of EAA, ADA Title II and IS 17802", "title": "Accessibility law timelines 2025 to 2027", "url": "https://www.transperfect.com/blog/accessibility-2026-heres-where-we-are-and-what-means-you", "published": "2026", "type": "government", "region": "Global", "reliability": 0.7 },
+    { "id": "levelaccess-2027", "publisher": "Level Access", "title": "Four digital accessibility trends to watch in 2027", "url": "https://www.levelaccess.com/blog/four-digital-accessibility-trends-to-watch-in-2027/", "published": "2026-11", "type": "industry", "region": "Global", "reliability": 0.65 },
+    { "id": "levels-pd-india", "publisher": "Levels.fyi", "title": "Product Designer salary in India", "url": "https://www.levels.fyi/Salaries/Product-Designer/India", "published": "2026-02-24", "type": "labour_market", "region": "India", "reliability": 0.7 },
+    { "id": "ambitionbox-ux-2026", "publisher": "AmbitionBox (read 1 Dec 2026, reported by Masai)", "title": "UX and UI designer salaries in India", "url": "https://www.masaischool.com/resources/ui-ux-designer-salary-in-india", "published": "2026-12-01", "type": "labour_market", "region": "India", "reliability": 0.65 },
+    { "id": "payscale-spd-2026", "publisher": "PayScale India", "title": "Senior Product Designer salary in India", "url": "https://www.payscale.com/research/IN/Job=Senior_Product_Designer/Salary", "published": "2026", "type": "labour_market", "region": "India", "reliability": 0.6 },
+    { "id": "design-mgmt-pay-2026", "publisher": "UIUX Jobs Board and The Hire Hub", "title": "Design manager and head of design pay in India 2026", "url": "https://www.thehirehub.ai/blog/head-of-design-india-2026", "published": "2026-11", "type": "labour_market", "region": "India", "reliability": 0.55 },
+    { "id": "naukri-fresher-pay", "publisher": "Naukri Campus", "title": "How to become a UI/UX designer: salary in India", "url": "https://www.naukri.com/campus/career-guidance/how-to-become-a-ui-ux-designer", "published": "2026", "type": "labour_market", "region": "India", "reliability": 0.6 },
+    { "id": "maze-uxr-2026", "publisher": "Maze", "title": "Future of User Research Report 2026", "url": "https://maze.co/blog/future-user-research-2026/", "published": "2026-03-11", "type": "industry", "region": "Global", "reliability": 0.6 },
+    { "id": "interviewstack-pd-2026", "publisher": "InterviewStack.io", "title": "Product Designers in 2026: AI agents are reshaping the role", "url": "https://interviewstack.io/blog/how-ai-is-changing-product-designer-2026", "published": "2026-06", "type": "labour_market", "region": "Global", "reliability": 0.55 },
+    { "id": "fastco-titles-2026", "publisher": "Fast Company", "title": "AI in design: design jobs 2026", "url": "https://www.fastcompany.com/91543989/ai-in-design-design-jobs-2026", "published": "2026", "type": "industry", "region": "Global", "reliability": 0.6 },
+    { "id": "salesforce-ai-design", "publisher": "Salesforce Design", "title": "Key AI skills for designers", "url": "https://www.salesforce.com/blog/key-ai-skills-for-designers/", "published": "2026", "type": "employer", "region": "Global", "reliability": 0.55 },
+    { "id": "uxdi-titles-2026", "publisher": "UX Design Institute", "title": "What do UX roles look like in 2026? 19 UX job titles explained", "url": "https://www.uxdesigninstitute.com/blog/?p=13093", "published": "2026", "type": "expert", "region": "Global", "reliability": 0.5 },
+    { "id": "linkedin-india-2026", "publisher": "LinkedIn (Jobs on the Rise India 2026 and India@100 remarks)", "title": "Jobs on the Rise India 2026; India added 311,000 AI jobs since 2023", "url": "https://www.businesstoday.in/india-at-100/story/india-added-311000-ai-related-jobs-since-2023-linkedin-india-head-kumaresh-pattabiraman-550569-2026-08-21", "published": "2026-08-21", "type": "labour_market", "region": "India", "reliability": 0.75 },
+    { "id": "ambitionbox-ratings", "publisher": "AmbitionBox employee ratings", "title": "IT Services and Consulting employer ratings", "url": "https://www.ambitionbox.com/compare/tech-mahindra-vs-cognizant", "published": "2026", "type": "labour_market", "region": "India", "reliability": 0.55 },
+    { "id": "roberthalf-2026", "publisher": "Robert Half", "title": "UX designer salary in 2026", "url": "https://www.roberthalf.com/us/en/insights/career-development/hot-job-ux-designer", "published": "2026", "type": "labour_market", "region": "Global", "reliability": 0.6 },
+    { "id": "zinnov-ai-jobs", "publisher": "Zinnov", "title": "8 new AI jobs in GCCs that need a new hiring playbook", "url": "https://zinnov.com/centers-of-excellence/8-new-ai-jobs-in-gccs-that-need-a-new-hiring-playbook-blog/", "published": "2026", "type": "industry", "region": "India", "reliability": 0.65 },
+    { "id": "verified-insider-2026", "publisher": "Verified Insider (design recruiter newsletter)", "title": "Product Design in 2026 FAQ", "url": "https://verifiedinsider.substack.com/p/product-design-in-2026-faq", "published": "2026", "type": "expert", "region": "Global", "reliability": 0.5 },
+    { "id": "linkedin-skills-2030", "publisher": "LinkedIn India (Business Today India@100)", "title": "AI jobs rise 51% in India; 75% of job skills could change by 2030", "url": "https://www.businesstoday.in/india-at-100/story/ai-jobs-rise-51-in-india-but-75-of-job-skills-could-change-by-2030-linkedin-india-head-550758-2026-08-22", "published": "2026-08-22", "type": "labour_market", "region": "India", "reliability": 0.7 }
+  ],
+  "orgTypes": [
+    { "id": "product", "label": "Product and SaaS companies", "outlook": "stable", "designHiring": "Fewer, more senior product designers who ship with AI tools and code; leaders who stay hands-on.", "juniorFriendly": 30, "signals": [
+      { "sourceId": "lenny-2026-late", "statement": "Open product design roles at tech companies fell to about 1,900 globally, the lowest on record and 28% below a year earlier, with 3.8 PM openings per design opening.", "directionality": "negative" },
+      { "sourceId": "foundit-nov-2026", "statement": "India SaaS hiring fell 7% in 2026 while about a quarter of SaaS postings now ask for AI skills.", "directionality": "negative" }
+    ] },
+    { "id": "gcc", "label": "Global capability centres (GCCs) in India", "outlook": "growing", "designHiring": "Experienced designers, design systems and AI product design; design heads increasingly hired locally.", "juniorFriendly": 35, "signals": [
+      { "sourceId": "nasscom-zinnov-gcc-2026", "statement": "India had 2,117 GCCs employing about 2.36 million people in FY2026.", "directionality": "positive" },
+      { "sourceId": "foundit-gcc-2026", "statement": "GCC hiring was projected at about 510,000 jobs in 2026, and 64% of new GCC roles ask for AI, data or automation skills.", "directionality": "positive" },
+      { "sourceId": "teamlease-gcc-2026", "statement": "Mid-to-senior talent rose to more than 77% of GCC hiring in FY2026, from 60% in 2023.", "directionality": "positive" }
+    ] },
+    { "id": "it_services", "label": "IT services companies", "outlook": "shrinking", "designHiring": "Design inside digital and AI transformation deals; selective, precision hiring; lower pay bands than product companies.", "juniorFriendly": 55, "signals": [
+      { "sourceId": "it-services-fy27", "statement": "Combined headcount at the five largest Indian IT firms fell by about 7,000 in FY26; TCS guided about 25,000 fresher offers for FY27, down from 40,000+ earlier, while the top five added about 14,000 people in Q2 FY27.", "directionality": "uncertain" },
+      { "sourceId": "ambitionbox-ratings", "statement": "Employee ratings at large IT services firms cluster around 3.4 to 3.7 out of 5, close to the sector average of 3.6.", "directionality": "uncertain" }
+    ] },
+    { "id": "consulting", "label": "Consulting houses and Big Four design practices", "outlook": "stable", "designHiring": "Service design, experience strategy and product design for client transformation, now including agentic service design.", "juniorFriendly": 40, "signals": [
+      { "sourceId": "accenture-song-2026", "statement": "Accenture Song runs about 70 studios with 4,000+ designers, and its 2026 service design roles ask for AI, conversational and agentic service work; Accenture headcount recovered to about 799,000 by Q3 FY26.", "directionality": "positive" }
+    ] },
+    { "id": "agency", "label": "Design studios and creative or advertising agencies", "outlook": "shrinking", "designHiring": "Brand, campaign and visual design under strong AI cost pressure; clients moving production in-house.", "juniorFriendly": 50, "signals": [
+      { "sourceId": "agency-ai-2026", "statement": "US advertising agency employment fell about 12% between November 2022 and August 2026, and some Indian brands have moved creative production in-house onto AI tools.", "directionality": "negative" }
+    ] },
+    { "id": "startup", "label": "Startups", "outlook": "stable", "designHiring": "Small teams wanting designers who build, prototype in code and cover brand plus product.", "juniorFriendly": 45, "signals": [
+      { "sourceId": "tracxn-9m-2026", "statement": "Indian tech startups raised $10.3 billion in the first nine months of 2026, up 7%, but funding rounds fell 38%: fewer, larger bets.", "directionality": "uncertain" },
+      { "sourceId": "inc42-layoffs-2026", "statement": "Indian startups and tech firms cut over 4,300 jobs in 2026 while moving to AI-native operations.", "directionality": "negative" }
+    ] },
+    { "id": "bfsi", "label": "Banks, fintech and insurance", "outlook": "growing", "designHiring": "Digital product, design systems, accessibility and conversational banking; fintech-style product roles inside banks.", "juniorFriendly": 40, "signals": [
+      { "sourceId": "bfsi-handigital-2026", "statement": "BFSI hiring in India is expected to grow 8 to 9% a year in 2026-27, led by GCCs, IT services and specialist providers.", "directionality": "positive" },
+      { "sourceId": "bfsi-design-jobs-2026", "statement": "Banks are hiring senior UX designers to build and govern bank-wide design systems.", "directionality": "positive" }
+    ] },
+    { "id": "healthcare", "label": "Hospitals, health systems and health tech", "outlook": "growing", "designHiring": "Service designers and design strategists first, then researchers and UX designers; domain experience valued.", "juniorFriendly": 35, "signals": [
+      { "sourceId": "iit-id-health-2025", "statement": "Large US health systems report hiring design strategists and service designers most, followed by researchers and UX designers.", "directionality": "positive" }
+    ] },
+    { "id": "government", "label": "Government and public digital services", "outlook": "growing", "designHiring": "Service, interaction and accessibility-led design on large public platforms; design systems such as UX4G and GOV.UK.", "juniorFriendly": 40, "signals": [
+      { "sourceId": "ux4g-2026", "statement": "India's UX4G programme under MeitY supplies a GIGW-compliant design system, and Digital India Corporation advertised senior UI/UX roles for AI-driven public products in 2026 requiring WCAG 2.2 AA.", "directionality": "positive" },
+      { "sourceId": "gds-2026", "statement": "The UK Government Digital Service recruited several senior service designers in 2026 at about £57,000 to £71,000.", "directionality": "positive" }
+    ] },
+    { "id": "ecommerce", "label": "E-commerce, retail and D2C", "outlook": "stable", "designHiring": "Conversion-focused product design, growth design, brand and content at scale.", "juniorFriendly": 45, "signals": [
+      { "sourceId": "foundit-nov-2026", "statement": "foundit projects 2027 hiring growth to be strongest in consumer electronics and retail, at about 14% each.", "directionality": "positive" }
+    ] },
+    { "id": "edtech", "label": "Education and edtech", "outlook": "stable", "designHiring": "Learning experience design, AI tutors and reskilling products.", "juniorFriendly": 45, "signals": [
+      { "sourceId": "linkedin-skills-2030", "statement": "LinkedIn expects about 75% of job skills in India to change by 2030, keeping reskilling demand high.", "directionality": "positive" }
+    ] },
+    { "id": "manufacturing", "label": "Manufacturing, automotive and industrial", "outlook": "growing", "designHiring": "HMI, connected-product and industrial UX; small design teams inside engineering.", "juniorFriendly": 35, "signals": [
+      { "sourceId": "naukri-jobspeak-oct-2026", "statement": "Production and manufacturing roles led India's white-collar hiring in October 2026, with auto, FMCG and machinery up 33 to 41% year on year.", "directionality": "positive" }
+    ] }
+  ],
+  "directions": [
+    {
+      "id": "product-design", "name": "Product design (Product Designer, Senior Product Designer)",
+      "keywords": ["product design", "ux design", "ui design", "interaction design", "user experience", "app design", "web design", "ux/ui", "ui/ux", "designer"],
+      "currentDemand": 58, "momentum": 42, "futurePotential": 66, "resilience": 58,
+      "adjacency": ["AI product and agentic experience design", "Design engineering", "Product management"],
+      "currentCapabilities": ["End-to-end product design", "Interaction design", "Prototyping", "Usability testing"],
+      "growingCapabilities": ["Designing with AI tools", "Prototyping in code", "Product strategy", "Systems thinking"],
+      "decliningCapabilities": ["Static mock-up production", "Hand-offs without shipping"],
+      "futureThesis": "Product design survives as a smaller, more senior function: teams want designers who decide, prototype in code and ship, while routine screen work is absorbed by AI tools.",
+      "invalidationRisks": ["PMs and engineers cover basic UI with AI tools, shrinking design headcount further", "Hiring stays concentrated at senior level, so early-career supply keeps outpacing openings"],
+      "horizon": "1-3_years", "confidence": 0.75,
+      "bands": { "student": 30, "early": 35, "mid": 68, "senior": 76, "leader": 50 },
+      "orgTypes": { "product": 75, "gcc": 72, "it_services": 45, "consulting": 55, "agency": 40, "startup": 60, "bfsi": 65, "healthcare": 50, "government": 45, "ecommerce": 70, "edtech": 45, "manufacturing": 35 },
+      "salaryIndia": { "early": "₹3.5-12 LPA", "mid": "₹12-22 LPA", "senior": "₹20-38 LPA", "note": "Levels.fyi median total pay about ₹20 LPA (25th to 75th percentile ₹12-37 LPA); AmbitionBox UX designer typical ₹12.5-14 LPA.", "sourceIds": ["levels-pd-india", "ambitionbox-ux-2026", "payscale-spd-2026", "naukri-fresher-pay"] },
+      "evidence": [
+        { "sourceId": "lenny-2026-late", "signal": "Open product design roles at tech companies hit a record low of about 1,900, down 28% in a year; US product designer hires fell from about 27,600 in 2022 to about 12,600.", "directionality": "negative", "horizon": "current", "magnitude": 0.8 },
+        { "sourceId": "figma-hiring-2026", "signal": "47% of design hiring managers said demand for designers rose, 35% steady and 18% lower; 56% are adding senior designers versus 25% hiring juniors.", "directionality": "positive", "horizon": "current", "magnitude": 0.5 },
+        { "sourceId": "wef-foj-2025", "signal": "Employers ranked UI and UX designers among the fastest-growing roles to 2030.", "directionality": "positive", "horizon": "3-5_years", "magnitude": 0.5 },
+        { "sourceId": "nng-sou-2026", "signal": "UX team sizes are stabilising, but supply of aspiring UX professionals still outpaces openings, especially at junior level.", "directionality": "uncertain", "horizon": "current", "magnitude": 0.4 }
+      ]
+    },
+    {
+      "id": "ai-product-design", "name": "AI product and agentic experience design (AI Product Designer, Agentic Experience Designer)",
+      "keywords": ["ai", "artificial intelligence", "agentic", "agent", "machine learning", "genai", "generative", "llm", "ai product", "ai-native"],
+      "currentDemand": 68, "momentum": 86, "futurePotential": 86, "resilience": 64,
+      "adjacency": ["Conversation and AI interaction design", "Product design", "Product management", "Design leadership"],
+      "currentCapabilities": ["Human-AI interaction patterns", "Designing for uncertainty and errors", "Prototyping AI features"],
+      "growingCapabilities": ["Agent orchestration and hand-off design", "Evaluation of model output", "Trust, explainability and control design", "Context and prompt design"],
+      "decliningCapabilities": ["Deterministic-only flow design"],
+      "futureThesis": "Every enterprise and consumer product is adding AI features and agents; designers who can shape how AI systems behave, fail and hand back control are the scarcest design profile through 2030.",
+      "invalidationRisks": ["An AI investment correction slows product roadmaps (63% of Indian investors call AI valuations stretched)", "The title merges back into general product design once AI patterns standardise"],
+      "horizon": "1-3_years", "confidence": 0.7,
+      "bands": { "student": 30, "early": 42, "mid": 74, "senior": 86, "leader": 72 },
+      "orgTypes": { "product": 85, "gcc": 82, "it_services": 55, "consulting": 70, "agency": 35, "startup": 78, "bfsi": 62, "healthcare": 52, "government": 50, "ecommerce": 60, "edtech": 58, "manufacturing": 35 },
+      "salaryIndia": { "mid": "Premium over product design", "note": "No reliable India-specific salary series yet; treat as product design bands plus a premium at senior level.", "sourceIds": [] },
+      "evidence": [
+        { "sourceId": "interviewstack-pd-2026", "signal": "18% of active product designer postings explicitly require generative AI skills; AI agents is the most-cited AI skill.", "directionality": "positive", "horizon": "current", "magnitude": 0.6 },
+        { "sourceId": "foundit-gcc-2026", "signal": "64% of new GCC roles in India ask for AI, data or automation skills, up from 11% in 2021.", "directionality": "positive", "horizon": "current", "magnitude": 0.8 },
+        { "sourceId": "ux4g-2026", "signal": "Digital India Corporation advertised senior UI/UX roles to design conversational assistants and agentic platforms for public services.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "linkedin-india-2026", "signal": "India added about 311,000 AI-related jobs since 2023; AI-led roles top LinkedIn's Jobs on the Rise India 2026.", "directionality": "positive", "horizon": "current", "magnitude": 0.6 },
+        { "sourceId": "inc42-q3-2026", "signal": "63% of surveyed institutional investors said Indian AI valuations have risen beyond comfortable levels.", "directionality": "negative", "horizon": "1-3_years", "magnitude": 0.4 }
+      ]
+    },
+    {
+      "id": "conversation-design", "name": "Conversation and AI interaction design (Conversation Designer, AI Interaction Designer)",
+      "keywords": ["conversation", "conversational", "chatbot", "voice", "assistant", "dialogue", "copilot"],
+      "currentDemand": 45, "momentum": 72, "futurePotential": 70, "resilience": 55,
+      "adjacency": ["AI product and agentic experience design", "Content design and UX writing"],
+      "currentCapabilities": ["Dialogue and flow design", "Voice and tone", "Intent and error design"],
+      "growingCapabilities": ["Prompt and context design", "LLM evaluation", "Agent behaviour design"],
+      "decliningCapabilities": ["Rule-based chatbot scripting"],
+      "futureThesis": "As customer service and internal tools move to AI agents, organisations need people who define how those agents speak, behave and escalate.",
+      "invalidationRisks": ["Few dedicated roles: the work is folded into product design or AI engineering", "Off-the-shelf agent platforms ship good defaults and reduce custom design"],
+      "horizon": "1-3_years", "confidence": 0.55,
+      "bands": { "student": 25, "early": 35, "mid": 60, "senior": 65, "leader": 40 },
+      "orgTypes": { "product": 65, "gcc": 60, "it_services": 50, "consulting": 60, "agency": 30, "startup": 55, "bfsi": 66, "healthcare": 45, "government": 40, "ecommerce": 55, "edtech": 50, "manufacturing": 25 },
+      "evidence": [
+        { "sourceId": "salesforce-ai-design", "signal": "Salesforce Design advises teams to hire conversation designers and context engineers for agentic products.", "directionality": "positive", "horizon": "1-3_years", "magnitude": 0.4 },
+        { "sourceId": "uxdi-titles-2026", "signal": "Conversation designer is listed among the newer UX specialisations growing in 2026 alongside AI UX and accessibility.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 },
+        { "sourceId": "bfsi-handigital-2026", "signal": "Indian banks are strengthening digital teams across chatbots and app experience as BFSI hiring grows.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "design-engineering", "name": "Design engineering (Design Engineer, UX Engineer, Creative Technologist)",
+      "keywords": ["front-end", "frontend", "code", "developer", "engineering", "prototype", "react", "html", "css", "javascript", "creative technolog"],
+      "currentDemand": 58, "momentum": 80, "futurePotential": 76, "resilience": 66,
+      "adjacency": ["Product design", "Design systems"],
+      "currentCapabilities": ["Prototyping in code", "Front-end craft", "Design-to-code"],
+      "growingCapabilities": ["AI coding tools (Cursor, Claude)", "Shipping production UI", "Design systems in code"],
+      "decliningCapabilities": ["Pixel hand-offs", "Pure front-end implementation"],
+      "futureThesis": "The design-to-engineering hand-off is collapsing; people who design and ship in code become the default senior IC profile in product teams.",
+      "invalidationRisks": ["AI code generation reduces front-end work (WEF expects web developer roles to fall 22% by 2032)", "Role is concentrated in US and top product companies"],
+      "horizon": "1-3_years", "confidence": 0.65,
+      "bands": { "student": 45, "early": 55, "mid": 70, "senior": 72, "leader": 40 },
+      "orgTypes": { "product": 85, "gcc": 60, "it_services": 45, "consulting": 45, "agency": 50, "startup": 82, "bfsi": 40, "healthcare": 35, "government": 30, "ecommerce": 60, "edtech": 50, "manufacturing": 25 },
+      "evidence": [
+        { "sourceId": "lenny-2026-late", "signal": "Claude became the second most-mentioned skill in designer job descriptions in spring 2026, and Cursor also passed CSS.", "directionality": "positive", "horizon": "current", "magnitude": 0.6 },
+        { "sourceId": "fastco-titles-2026", "signal": "Job titles are shifting from UX or UI designer to product designer and design engineer, signalling broader, code-adjacent skill sets.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "wef-foj-2027", "signal": "Employers expect web developer roles to decline 22% and software testers 16% by 2032.", "directionality": "negative", "horizon": "3-5_years", "magnitude": 0.5 }
+      ]
+    },
+    {
+      "id": "design-systems", "name": "Design systems (Design Systems Designer, Design Systems Lead)",
+      "keywords": ["design system", "component", "tokens", "pattern library", "ui kit"],
+      "currentDemand": 52, "momentum": 50, "futurePotential": 56, "resilience": 46,
+      "adjacency": ["Design engineering", "Product design", "Accessibility and inclusive design"],
+      "currentCapabilities": ["Component design", "Tokens and theming", "Governance and documentation"],
+      "growingCapabilities": ["Systems that AI tools can consume", "Tokens in code pipelines", "Multi-brand systems"],
+      "decliningCapabilities": ["Static style guides"],
+      "futureThesis": "Large organisations (banks, governments, GCCs) keep investing in systems because AI-generated UI needs a trusted source of truth; the role shifts towards code and AI-readable systems.",
+      "invalidationRisks": ["AI tools generate components, tokens and documentation, cutting headcount per system", "Systems work is consolidated into platform engineering teams"],
+      "horizon": "1-3_years", "confidence": 0.6,
+      "bands": { "student": 15, "early": 30, "mid": 65, "senior": 70, "leader": 40 },
+      "orgTypes": { "product": 72, "gcc": 70, "it_services": 50, "consulting": 40, "agency": 25, "startup": 35, "bfsi": 72, "healthcare": 40, "government": 60, "ecommerce": 60, "edtech": 35, "manufacturing": 30 },
+      "evidence": [
+        { "sourceId": "bfsi-design-jobs-2026", "signal": "Banks in Mumbai advertised senior UX roles to build and govern a bank-wide design system (mid-2026).", "directionality": "positive", "horizon": "current", "magnitude": 0.3 },
+        { "sourceId": "ux4g-2026", "signal": "India's government runs UX4G, a national design system for public services, and trains departments to adopt it.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "figma-hiring-2026", "signal": "Hiring managers rank systems thinking among the top skills they look for.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "ux-research", "name": "UX research and research operations (UX Researcher, Research Ops)",
+      "keywords": ["research", "user research", "ux research", "usability", "interview", "insight", "ethnograph"],
+      "currentDemand": 30, "momentum": 25, "futurePotential": 50, "resilience": 45,
+      "adjacency": ["Service design and CX", "Design strategy", "Product management"],
+      "currentCapabilities": ["Qualitative research", "Usability testing", "Synthesis"],
+      "growingCapabilities": ["Research operations and repositories", "Mixed methods with product data", "Validating AI-generated insight"],
+      "decliningCapabilities": ["Research as a separate hand-off team"],
+      "futureThesis": "Research demand moves to designers and PMs doing their own research; dedicated researchers survive where they own strategy, research operations or regulated, high-stakes domains.",
+      "invalidationRisks": ["Synthetic users and AI synthesis replace more paid studies", "Companies with low research maturity stop hiring researchers entirely"],
+      "horizon": "1-3_years", "confidence": 0.7,
+      "bands": { "student": 18, "early": 20, "mid": 40, "senior": 50, "leader": 35 },
+      "orgTypes": { "product": 40, "gcc": 40, "it_services": 30, "consulting": 50, "agency": 25, "startup": 20, "bfsi": 40, "healthcare": 55, "government": 55, "ecommerce": 40, "edtech": 35, "manufacturing": 25 },
+      "evidence": [
+        { "sourceId": "lenny-2026-late", "signal": "Only about 108 UX researcher roles were open globally at tech companies; US researcher hires fell 66% from 2022, the steepest drop of any role tracked.", "directionality": "negative", "horizon": "current", "magnitude": 0.9 },
+        { "sourceId": "maze-uxr-2026", "signal": "66% of research practitioners saw demand for research rise in 2026, and 69% now use AI in some research projects.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 }
+      ]
+    },
+    {
+      "id": "service-design", "name": "Service design and CX (Service Designer, CX Designer)",
+      "keywords": ["service design", "customer experience", "cx", "journey", "blueprint", "omnichannel", "public service"],
+      "currentDemand": 50, "momentum": 55, "futurePotential": 66, "resilience": 70,
+      "adjacency": ["Design strategy and consulting", "UX research", "Accessibility and inclusive design"],
+      "currentCapabilities": ["Journey and service blueprinting", "Multi-channel service design", "Stakeholder facilitation"],
+      "growingCapabilities": ["Designing services that include AI agents", "Policy and operations design"],
+      "decliningCapabilities": ["Workshop-only engagements"],
+      "futureThesis": "Governments, health systems and banks redesign whole services rather than screens, and agentic AI makes service-level design more important.",
+      "invalidationRisks": ["Public budgets and consulting cycles pause programmes", "Service design is absorbed into broader transformation roles"],
+      "horizon": "1-3_years", "confidence": 0.6,
+      "bands": { "student": 25, "early": 35, "mid": 60, "senior": 68, "leader": 55 },
+      "orgTypes": { "product": 35, "gcc": 45, "it_services": 50, "consulting": 76, "agency": 40, "startup": 25, "bfsi": 60, "healthcare": 72, "government": 78, "ecommerce": 45, "edtech": 40, "manufacturing": 35 },
+      "evidence": [
+        { "sourceId": "gds-2026", "signal": "The UK Government Digital Service recruited four senior service designers in August 2026 alone.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "iit-id-health-2025", "signal": "Health systems hire design strategists and service designers more than any other design role.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "accenture-song-2026", "signal": "Accenture Song's 2026 service design roles ask for AI-enabled, conversational and agentic service design work.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "content-design", "name": "Content design and UX writing (Content Designer, UX Writer, Content Strategist)",
+      "keywords": ["content", "writing", "ux writing", "copy", "microcopy", "information architecture", "editorial"],
+      "currentDemand": 35, "momentum": 30, "futurePotential": 45, "resilience": 40,
+      "adjacency": ["Conversation and AI interaction design", "Product design"],
+      "currentCapabilities": ["Microcopy", "Information architecture", "Voice and tone systems"],
+      "growingCapabilities": ["Prompt and context writing", "Content for AI agents", "Structured content models"],
+      "decliningCapabilities": ["Writing screens one string at a time"],
+      "futureThesis": "Generative AI drafts most interface copy; content designers who move into content systems, information architecture or prompt and agent behaviour design keep their value.",
+      "invalidationRisks": ["AI writing tools remove most junior copy work", "Few companies keep a separate content design function"],
+      "horizon": "1-3_years", "confidence": 0.5,
+      "bands": { "student": 25, "early": 25, "mid": 45, "senior": 50, "leader": 30 },
+      "orgTypes": { "product": 55, "gcc": 45, "it_services": 30, "consulting": 40, "agency": 40, "startup": 30, "bfsi": 45, "healthcare": 40, "government": 55, "ecommerce": 45, "edtech": 45, "manufacturing": 15 },
+      "evidence": [
+        { "sourceId": "zinnov-ai-jobs", "signal": "Zinnov notes that prompt engineering roles in GCCs draw on linguistics, product design, technical writing and content strategy backgrounds.", "directionality": "positive", "horizon": "1-3_years", "magnitude": 0.3 },
+        { "sourceId": "linkedin-skills-2030", "signal": "LinkedIn expects most job skills in India to change by 2030 even where titles stay the same, citing content roles as an example.", "directionality": "uncertain", "horizon": "3-5_years", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "visual-design", "name": "Visual, brand and graphic design (Visual Designer, Brand Designer, Art Director)",
+      "keywords": ["visual", "graphic", "brand", "branding", "illustration", "art direction", "motion", "typography", "creative", "advertising", "campaign"],
+      "currentDemand": 45, "momentum": 20, "futurePotential": 30, "resilience": 28,
+      "adjacency": ["Product design", "Design engineering"],
+      "currentCapabilities": ["Visual craft", "Brand systems", "Art direction"],
+      "growingCapabilities": ["Art-directing AI output", "Brand systems for AI generation", "Motion and 3D"],
+      "decliningCapabilities": ["Production design and resizing", "Stock and template work"],
+      "futureThesis": "Production-level visual work is the most automated part of design; the future lies in art direction, brand systems and visual craft inside product teams.",
+      "invalidationRisks": ["Clients move creative production in-house onto AI tools", "Agency consolidation cuts senior creative roles too"],
+      "horizon": "1-3_years", "confidence": 0.75,
+      "bands": { "student": 50, "early": 45, "mid": 45, "senior": 45, "leader": 40 },
+      "orgTypes": { "product": 40, "gcc": 25, "it_services": 25, "consulting": 35, "agency": 68, "startup": 45, "bfsi": 30, "healthcare": 20, "government": 25, "ecommerce": 65, "edtech": 45, "manufacturing": 30 },
+      "evidence": [
+        { "sourceId": "wef-foj-2027", "signal": "Graphic designers appear among occupations employers expect to decline to 2032.", "directionality": "negative", "horizon": "3-5_years", "magnitude": 0.7 },
+        { "sourceId": "wef-foj-2025", "signal": "Graphic designers moved into the fastest-declining roles list, a reversal from the previous edition.", "directionality": "negative", "horizon": "3-5_years", "magnitude": 0.6 },
+        { "sourceId": "agency-ai-2026", "signal": "US advertising agency employment fell about 12% between late 2022 and August 2026.", "directionality": "negative", "horizon": "current", "magnitude": 0.5 },
+        { "sourceId": "figma-hiring-2026", "signal": "58% of hiring managers still rank visual polish among the top five skills they hire for.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "accessibility", "name": "Accessibility and inclusive design (Accessibility Specialist, Inclusive Designer)",
+      "keywords": ["accessibility", "a11y", "inclusive", "wcag", "disability", "assistive"],
+      "currentDemand": 42, "momentum": 60, "futurePotential": 66, "resilience": 72,
+      "adjacency": ["Design systems", "Service design and CX", "UX research"],
+      "currentCapabilities": ["WCAG audits", "Inclusive design", "Assistive technology testing"],
+      "growingCapabilities": ["Accessibility in design systems", "Cognitive and AI accessibility", "Regulatory literacy (EAA, ADA, IS 17802)"],
+      "decliningCapabilities": ["One-off compliance audits"],
+      "futureThesis": "Laws now require accessible digital services (EU from June 2025, US public bodies from April 2026, India's IS 17802 in procurement), creating steady demand in regulated sectors.",
+      "invalidationRisks": ["Slow enforcement lowers urgency", "Automated checkers handle more of the audit work"],
+      "horizon": "1-3_years", "confidence": 0.6,
+      "bands": { "student": 25, "early": 35, "mid": 55, "senior": 60, "leader": 40 },
+      "orgTypes": { "product": 55, "gcc": 55, "it_services": 50, "consulting": 60, "agency": 30, "startup": 25, "bfsi": 66, "healthcare": 55, "government": 76, "ecommerce": 60, "edtech": 50, "manufacturing": 25 },
+      "evidence": [
+        { "sourceId": "a11y-law-2026", "signal": "The European Accessibility Act became enforceable in June 2025 for banking and e-commerce, US state and local governments faced WCAG 2.1 AA deadlines from April 2026, and India adopted the WCAG-aligned IS 17802.", "directionality": "positive", "horizon": "1-3_years", "magnitude": 0.6 },
+        { "sourceId": "ux4g-2026", "signal": "Indian government design roles now require WCAG 2.2 AA and GIGW 3.0 compliance.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "levelaccess-2027", "signal": "European organisations reporting accessibility legal action fell from 55% to 34% in a year, a sign of slow early enforcement.", "directionality": "negative", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "design-leadership", "name": "Design leadership (Design Manager, Head of Design, Design Director, VP of Design)",
+      "keywords": ["lead", "leadership", "manager", "management", "head of design", "director", "vp", "people", "team"],
+      "currentDemand": 50, "momentum": 45, "futurePotential": 66, "resilience": 70,
+      "adjacency": ["Product management", "Design strategy and consulting", "AI product and agentic experience design"],
+      "currentCapabilities": ["Building and coaching teams", "Design strategy", "Cross-functional influence"],
+      "growingCapabilities": ["Hands-on craft as a leader", "AI adoption and operating models", "Business outcomes ownership"],
+      "decliningCapabilities": ["Pure people management without craft", "Large layered design orgs"],
+      "futureThesis": "Fewer but bigger leadership seats: flatter teams want player-coaches who stay in the work, while GCCs in India now hire design heads locally.",
+      "invalidationRisks": ["Flatter organisations remove manager layers", "Design reports into product, reducing standalone design heads"],
+      "horizon": "1-3_years", "confidence": 0.65,
+      "bands": { "student": 0, "early": 5, "mid": 30, "senior": 65, "leader": 80 },
+      "orgTypes": { "product": 68, "gcc": 80, "it_services": 50, "consulting": 62, "agency": 50, "startup": 55, "bfsi": 60, "healthcare": 40, "government": 35, "ecommerce": 60, "edtech": 40, "manufacturing": 30 },
+      "salaryIndia": { "leader": "₹27-36 LPA (design manager to head of design averages); ₹70 LPA to ₹1.4 Cr at Series B-C startups; higher at late-stage companies and GCCs", "sourceIds": ["design-mgmt-pay-2026"] },
+      "evidence": [
+        { "sourceId": "teamlease-gcc-2026", "signal": "More than 77% of GCC hiring in FY2026 was mid-to-senior talent.", "directionality": "positive", "horizon": "current", "magnitude": 0.5 },
+        { "sourceId": "design-mgmt-pay-2026", "signal": "GCCs and maturing product companies increasingly hire design heads in India rather than importing them, lifting leadership pay.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "verified-insider-2026", "signal": "Companies hiring heads of design in 2026 insist the role stays hands-on; people management is part of the job, not the main part.", "directionality": "uncertain", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "design-strategy", "name": "Design strategy and innovation consulting (Experience Strategist, Design Consultant, Innovation Lead)",
+      "keywords": ["strategy", "consult", "innovation", "transformation", "business design", "design thinking", "workshop"],
+      "currentDemand": 45, "momentum": 45, "futurePotential": 60, "resilience": 55,
+      "adjacency": ["Service design and CX", "Design leadership", "Product management"],
+      "currentCapabilities": ["Framing problems", "Business case and value", "Facilitation"],
+      "growingCapabilities": ["AI transformation strategy", "Operating model design", "Outcome measurement"],
+      "decliningCapabilities": ["Innovation theatre and sticky-note workshops"],
+      "futureThesis": "Clients buy AI transformation with design attached; strategists who connect design to business value and measurable outcomes stay in demand.",
+      "invalidationRisks": ["Consulting demand is cyclical", "AI compresses billable hours for strategy work"],
+      "horizon": "1-3_years", "confidence": 0.55,
+      "bands": { "student": 15, "early": 25, "mid": 50, "senior": 62, "leader": 65 },
+      "orgTypes": { "product": 30, "gcc": 45, "it_services": 55, "consulting": 82, "agency": 45, "startup": 25, "bfsi": 50, "healthcare": 45, "government": 50, "ecommerce": 35, "edtech": 30, "manufacturing": 35 },
+      "evidence": [
+        { "sourceId": "accenture-song-2026", "signal": "Accenture Song keeps a 4,000+ designer bench across 70 studios, and Accenture's headcount recovered to about 799,000 by Q3 FY26 after a dip.", "directionality": "uncertain", "horizon": "current", "magnitude": 0.4 }
+      ]
+    },
+    {
+      "id": "product-management", "name": "Product management for designers (Product Manager, Senior PM, Group PM)",
+      "keywords": ["product management", "product manager", "pm", "roadmap", "growth", "business", "product owner"],
+      "currentDemand": 76, "momentum": 74, "futurePotential": 72, "resilience": 60,
+      "adjacency": ["Design leadership", "AI product and agentic experience design", "Design strategy and consulting"],
+      "currentCapabilities": ["Prioritisation", "Customer insight", "Cross-functional leadership"],
+      "growingCapabilities": ["LLM product skills", "Commercial ownership", "Data fluency"],
+      "decliningCapabilities": ["Backlog administration"],
+      "futureThesis": "PM roles are growing fastest in the AI era and designers with product judgement are credible switchers, but they must show business and metric ownership.",
+      "invalidationRisks": ["Crowded switch: many designers and engineers are moving to PM", "A slowdown in AI product funding cuts PM openings"],
+      "horizon": "1-3_years", "confidence": 0.7,
+      "bands": { "student": 20, "early": 35, "mid": 65, "senior": 75, "leader": 70 },
+      "orgTypes": { "product": 85, "gcc": 75, "it_services": 45, "consulting": 55, "agency": 15, "startup": 76, "bfsi": 72, "healthcare": 50, "government": 35, "ecommerce": 75, "edtech": 55, "manufacturing": 35 },
+      "evidence": [
+        { "sourceId": "lenny-2026-late", "signal": "Open PM roles are up 75% from the March 2023 low and at a four-year high; there are 3.8 PM openings for every design opening.", "directionality": "positive", "horizon": "current", "magnitude": 0.8 },
+        { "sourceId": "bfsi-handigital-2026", "signal": "BFSI hiring increasingly looks like fintech hiring, with digital product roles among the fastest growing.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "design-ops", "name": "Design operations and design program management (DesignOps Manager, ResearchOps Lead)",
+      "keywords": ["designops", "design ops", "operations", "program", "process", "tooling", "researchops", "enablement"],
+      "currentDemand": 34, "momentum": 42, "futurePotential": 50, "resilience": 48,
+      "adjacency": ["Design leadership", "UX research", "Design systems"],
+      "currentCapabilities": ["Process and tooling", "Programme management", "Hiring and onboarding"],
+      "growingCapabilities": ["AI tooling rollout for design teams", "Research and insight infrastructure"],
+      "decliningCapabilities": ["Pure coordination roles"],
+      "futureThesis": "Teams adopting many AI tools need people who run tooling, governance and research infrastructure, though these roles are cut first in lean years.",
+      "invalidationRisks": ["First roles cut when budgets tighten", "Tool vendors automate much of the operations work"],
+      "horizon": "1-3_years", "confidence": 0.45,
+      "bands": { "student": 10, "early": 20, "mid": 45, "senior": 55, "leader": 50 },
+      "orgTypes": { "product": 50, "gcc": 60, "it_services": 45, "consulting": 45, "agency": 25, "startup": 15, "bfsi": 45, "healthcare": 35, "government": 35, "ecommerce": 45, "edtech": 30, "manufacturing": 25 },
+      "evidence": [
+        { "sourceId": "fastco-titles-2026", "signal": "Designers used an average of seven AI tools in 2026, up from three in 2025, and many teams build internal AI systems that need operating.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 },
+        { "sourceId": "maze-uxr-2026", "signal": "Research teams report needing infrastructure, not just enablement, as research is democratised.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+      ]
+    },
+    {
+      "id": "design-education", "name": "Design education and enablement (Design Educator, Learning Experience Designer, AI Enablement Lead)",
+      "keywords": ["teach", "education", "mentor", "learning", "training", "curriculum", "faculty", "coach", "community"],
+      "currentDemand": 40, "momentum": 50, "futurePotential": 56, "resilience": 60,
+      "adjacency": ["Design leadership", "Design operations", "Content design"],
+      "currentCapabilities": ["Teaching and mentoring", "Curriculum design", "Facilitation"],
+      "growingCapabilities": ["AI upskilling programmes", "Practitioner-led cohort learning", "Learning experience design"],
+      "decliningCapabilities": ["Tool-only courses"],
+      "futureThesis": "Most workers need reskilling this decade, so practitioner-led design education and AI enablement inside companies keep growing.",
+      "invalidationRisks": ["Edtech funding stays volatile", "AI tutors commoditise basic courses"],
+      "horizon": "3-5_years", "confidence": 0.5,
+      "bands": { "student": 15, "early": 20, "mid": 40, "senior": 55, "leader": 62 },
+      "orgTypes": { "product": 30, "gcc": 50, "it_services": 50, "consulting": 45, "agency": 20, "startup": 30, "bfsi": 30, "healthcare": 25, "government": 40, "ecommerce": 20, "edtech": 72, "manufacturing": 25 },
+      "evidence": [
+        { "sourceId": "wef-foj-2027", "signal": "Employers expect 64 of every 100 workers to need training by 2032.", "directionality": "positive", "horizon": "3-5_years", "magnitude": 0.5 },
+        { "sourceId": "linkedin-skills-2030", "signal": "LinkedIn expects about 75% of job skills in India to change by 2030.", "directionality": "positive", "horizon": "3-5_years", "magnitude": 0.4 }
+      ]
+    }
+  ],
+  "capabilityRequirements": [
+    { "capability": "Designing AI and agentic experiences", "importance": 85, "levelRequired": 65, "futureImportance": 92, "marketDemand": 85 },
+    { "capability": "Working fluently with AI design and coding tools", "importance": 80, "levelRequired": 60, "futureImportance": 88, "marketDemand": 82 },
+    { "capability": "Product strategy and business judgement", "importance": 78, "levelRequired": 65, "futureImportance": 82, "marketDemand": 75 },
+    { "capability": "Systems thinking", "importance": 76, "levelRequired": 65, "futureImportance": 80, "marketDemand": 70 },
+    { "capability": "Prototyping and shipping in code", "importance": 70, "levelRequired": 55, "futureImportance": 80, "marketDemand": 72 },
+    { "capability": "Interaction and visual craft", "importance": 72, "levelRequired": 70, "futureImportance": 68, "marketDemand": 62 },
+    { "capability": "Design systems and tokens", "importance": 62, "levelRequired": 60, "futureImportance": 64, "marketDemand": 58 },
+    { "capability": "User research and evidence-based decisions", "importance": 68, "levelRequired": 55, "futureImportance": 66, "marketDemand": 45 },
+    { "capability": "Service and journey design", "importance": 58, "levelRequired": 55, "futureImportance": 66, "marketDemand": 52 },
+    { "capability": "Accessibility and inclusive design", "importance": 60, "levelRequired": 55, "futureImportance": 70, "marketDemand": 55 },
+    { "capability": "Content, conversation and prompt design", "importance": 56, "levelRequired": 50, "futureImportance": 70, "marketDemand": 55 },
+    { "capability": "Leading and growing designers", "importance": 66, "levelRequired": 70, "futureImportance": 68, "marketDemand": 50 },
+    { "capability": "Stakeholder influence and storytelling", "importance": 72, "levelRequired": 60, "futureImportance": 74, "marketDemand": 62 },
+    { "capability": "Domain depth (banking, health, public services)", "importance": 60, "levelRequired": 50, "futureImportance": 66, "marketDemand": 58 },
+    { "capability": "Data fluency and outcome measurement", "importance": 64, "levelRequired": 50, "futureImportance": 72, "marketDemand": 60 }
+  ],
+  "signals": [
+    { "sourceId": "lenny-2026-late", "statement": "Open product design roles at tech companies fell to about 1,900 globally in late 2026, a record low and 28% below a year earlier.", "region": "Global", "observedAt": "2026-11", "topics": ["design", "senior"] },
+    { "sourceId": "lenny-2026-late", "statement": "There are 3.8 open PM roles for every open design role, up from 1.9 in early 2023; PM openings are at a four-year high.", "region": "Global", "observedAt": "2026-11", "topics": ["product", "design"] },
+    { "sourceId": "lenny-2026-late", "statement": "US UX researcher hires fell 66% from 2022; only about 108 UX researcher roles were open globally.", "region": "Global", "observedAt": "2026-11", "topics": ["research"] },
+    { "sourceId": "lenny-2026-late", "statement": "Claude and Cursor overtook CSS among skills named in designer job descriptions in 2026.", "region": "Global", "observedAt": "2026-11", "topics": ["ai", "design"] },
+    { "sourceId": "figma-hiring-2026", "statement": "56% of design hiring managers report rising demand for senior designers, against 25% hiring more juniors.", "region": "Global", "observedAt": "2026-02", "topics": ["design", "senior", "entry"] },
+    { "sourceId": "figma-hiring-2026", "statement": "82% of design leaders say their need for designers increased or held steady in 2026.", "region": "Global", "observedAt": "2026-02", "topics": ["design"] },
+    { "sourceId": "nng-sou-2026", "statement": "UX hiring is stabilising, but supply of aspiring UX professionals still outpaces open roles, especially at junior level.", "region": "Global", "observedAt": "2026-01", "topics": ["design", "entry"] },
+    { "sourceId": "wef-foj-2027", "statement": "Employers expect 89 million net new jobs by 2032, with web developers (-22%), software testers (-16%) and graphic designers among declining roles.", "region": "Global", "observedAt": "2026-12", "topics": ["ai", "design", "all roles"] },
+    { "sourceId": "wef-foj-2025", "statement": "UI and UX designers rank among the fastest-growing roles to 2030 while graphic designers rank among the fastest declining.", "region": "Global", "observedAt": "2025-01", "topics": ["design"] },
+    { "sourceId": "nasscom-zinnov-gcc-2026", "statement": "India had 2,117 GCCs employing about 2.36 million professionals in FY2026.", "region": "India", "observedAt": "2026-05", "topics": ["gcc"] },
+    { "sourceId": "foundit-gcc-2026", "statement": "GCC hiring in India is projected at about 510,000 jobs in 2026; 64% of new GCC roles need AI, data or automation skills.", "region": "India", "observedAt": "2026-07", "topics": ["gcc", "ai"] },
+    { "sourceId": "teamlease-gcc-2026", "statement": "Mid-to-senior talent made up more than 77% of GCC hiring in FY2026.", "region": "India", "observedAt": "2026-06", "topics": ["gcc", "senior"] },
+    { "sourceId": "foundit-nov-2026", "statement": "India's white-collar hiring fell 4% year on year in November 2026; SaaS hiring fell 7% in 2026 while a quarter of SaaS postings ask for AI skills.", "region": "India", "observedAt": "2026-11", "topics": ["product", "ai", "jobs"] },
+    { "sourceId": "foundit-nov-2026", "statement": "foundit projects India's white-collar hiring to grow about 8% in 2027 to roughly 1.38 crore jobs.", "region": "India", "observedAt": "2026-11", "topics": ["jobs", "all roles"] },
+    { "sourceId": "naukri-jobspeak-oct-2026", "statement": "Naukri JobSpeak rose 14% year on year in October 2026, led by manufacturing; AI and ML roles were up about 32%.", "region": "India", "observedAt": "2026-10", "topics": ["jobs", "ai"] },
+    { "sourceId": "it-services-fy27", "statement": "India's top IT services firms cut combined headcount by about 7,000 in FY26 and lowered fresher targets for FY27 (TCS about 25,000 offers, Infosys about 20,000).", "region": "India", "observedAt": "2026-10", "topics": ["entry", "jobs"] },
+    { "sourceId": "tracxn-9m-2026", "statement": "Indian tech startups raised $10.3 billion in the first nine months of 2026 (+7%) but in 38% fewer rounds.", "region": "India", "observedAt": "2026-09", "topics": ["startup"] },
+    { "sourceId": "inc42-layoffs-2026", "statement": "Indian startups and tech firms cut over 4,300 jobs in 2026 as they adopted AI-native operations.", "region": "India", "observedAt": "2026-12", "topics": ["startup", "ai"] },
+    { "sourceId": "agency-ai-2026", "statement": "US advertising agency employment fell about 12% between November 2022 and August 2026; brands are moving creative production in-house onto AI tools.", "region": "Global", "observedAt": "2026-09", "topics": ["creative", "design"] },
+    { "sourceId": "bfsi-handigital-2026", "statement": "BFSI hiring in India is expected to grow 8 to 9% a year in 2026-27, led by GCCs, IT services and BPM providers.", "region": "India", "observedAt": "2026", "topics": ["bfsi", "jobs"] },
+    { "sourceId": "ux4g-2026", "statement": "India's UX4G programme gives government teams a GIGW-compliant design system, and public design roles now require WCAG 2.2 AA.", "region": "India", "observedAt": "2026-09", "topics": ["government", "design"] },
+    { "sourceId": "a11y-law-2026", "statement": "Accessibility law now covers EU banking and e-commerce (June 2025), US public bodies (April 2026) and Indian ICT procurement via IS 17802.", "region": "Global", "observedAt": "2026", "topics": ["accessibility", "design"] },
+    { "sourceId": "levels-pd-india", "statement": "Median total pay for product designers in India is about ₹20 LPA, with the 25th to 75th percentile at ₹12 to 37 LPA.", "region": "India", "observedAt": "2026-02", "topics": ["design", "salary"] },
+    { "sourceId": "naukri-fresher-pay", "statement": "Freshers in UI/UX design in India typically start at ₹3.5 to 6 LPA.", "region": "India", "observedAt": "2026", "topics": ["entry", "salary", "design"] },
+    { "sourceId": "design-mgmt-pay-2026", "statement": "Design managers in India average about ₹27.6 LPA and heads of design about ₹33 LPA, with ₹70 LPA to ₹1.4 Cr at Series B-C startups.", "region": "India", "observedAt": "2026-11", "topics": ["leader", "salary", "design"] },
+    { "sourceId": "interviewstack-pd-2026", "statement": "About 18% of active product designer postings explicitly require generative AI skills, led by AI agents.", "region": "Global", "observedAt": "2026-06", "topics": ["ai", "design"] },
+    { "sourceId": "linkedin-india-2026", "statement": "India added about 311,000 AI-related jobs since 2023; prompt engineer and AI engineer top LinkedIn's Jobs on the Rise India 2026.", "region": "India", "observedAt": "2026-08", "topics": ["ai", "jobs"] },
+    { "sourceId": "maze-uxr-2026", "statement": "66% of research practitioners saw demand for research grow in 2026, though more of it is done by designers and PMs.", "region": "Global", "observedAt": "2026-03", "topics": ["research"] },
+    { "sourceId": "ambitionbox-ratings", "statement": "Large IT services employers in India rate about 3.4 to 3.7 out of 5 on AmbitionBox, around the sector average of 3.6.", "region": "India", "observedAt": "2026", "topics": ["it services"] },
+    { "sourceId": "roberthalf-2026", "statement": "61% of marketing and creative managers plan to hire contract professionals in 2026.", "region": "Global", "observedAt": "2026", "topics": ["creative", "design"] }
+  ]
+}

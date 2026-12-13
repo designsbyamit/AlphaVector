@@ -3,6 +3,7 @@
 import { betsInstruction, enforceBets, type Bet } from '@/lib/bets'
 import { normalizeValidated } from '@/lib/extracted-shape'
 import { normalizeBlueprint } from '@/lib/blueprint-shape'
+import { extractJsonObject } from '@/lib/website-scanner'
 import { factsOf, groundingRules } from '@/lib/experience'
 export { normalizeBlueprint }
 import Groq from 'groq-sdk'
@@ -371,6 +372,35 @@ export function blueprintProblems(bp: Partial<Blueprint>): string[] {
   return problems
 }
 
+/** Which top-level sections to regenerate for the given problems; null when a full rewrite is needed. */
+export function patchKeys(problems: string[]): (keyof Blueprint)[] | null {
+  if (problems.some((p) => p.startsWith('futurePaths'))) return null
+  const keys = new Set<keyof Blueprint>()
+  for (const p of problems) {
+    if (p.startsWith('strengths')) keys.add('strengths')
+    else if (p.startsWith('actions')) keys.add('actions')
+    else if (p.startsWith('roadmapMilestones')) keys.add('roadmapMilestones')
+    else return null
+  }
+  return [...keys]
+}
+
+/** Take a patched section only when it is fuller than what the Blueprint already has. */
+export function mergePatch(bp: Blueprint, patch: Partial<Blueprint>, keys: (keyof Blueprint)[]): Blueprint {
+  const size = (v: unknown): number => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.values(v).reduce<number>((n, x) => n + size(x), 0) : v ? 1 : 0
+  const out = { ...bp } as Record<string, unknown>
+  for (const k of keys) {
+    const next = patch[k]
+    if (k === 'actions' && next && typeof next === 'object') {
+      const cur = (bp.actions ?? {}) as unknown as Record<string, unknown>
+      const merged: Record<string, unknown> = { ...cur }
+      for (const [kk, vv] of Object.entries(next as unknown as Record<string, unknown>)) if (size(vv) > size(cur[kk])) merged[kk] = vv
+      out.actions = merged
+    } else if (next !== undefined && size(next) > size(bp[k])) out[k] = next
+  }
+  return out as unknown as Blueprint
+}
+
 export async function* streamBlueprint(
   rawValidatedData: ValidatedCareerData,
   careerAlpha: CareerAlphaIntelligence,
@@ -509,7 +539,7 @@ Your output is the first thing this person will read about their own career pote
     { step: 'actions',   label: 'Generating your Blueprint…',     percentage: STEP_PERCENTAGES.actions,    minChars: 3000 },
   ]
 
-  for await (const text of routeStream(systemInstruction, userPrompt)) {
+  for await (const text of routeStream(systemInstruction, userPrompt, { json: true })) {
     accumulated += text
 
     while (stepIndex < STEPS_DURING_STREAM.length) {
@@ -545,6 +575,7 @@ Your output is the first thing this person will read about their own career pote
         `${userPrompt}\n\nIMPORTANT: respond with ONE complete, strictly valid JSON object only (double-quoted keys and strings, no comments, no trailing commas, no markdown).`,
         'blueprint',
         16000,
+        { json: true },
       )
       blueprint = parseBlueprintJson(again)
     } catch (retryErr) {
@@ -566,23 +597,41 @@ Your output is the first thing this person will read about their own career pote
   }
   blueprint = applyPlan(blueprint)
 
-  // Smaller/faster models sometimes return a valid but thin Blueprint (e.g. 1 path instead of 3).
-  // Ask once more, naming what was missing, and keep whichever attempt is more complete.
+  // Smaller/faster models sometimes return a valid but thin Blueprint (e.g. 2 strengths instead of 3).
+  // Missing paths need a full rewrite (everything hangs off them); anything else is patched: the model
+  // returns only the thin sections, which costs a fraction of regenerating the whole Blueprint.
   const firstProblems = blueprintProblems(blueprint)
   if (firstProblems.length > 0) {
-    console.warn('Blueprint incomplete, retrying once:', firstProblems.join('; '))
+    console.warn('Blueprint incomplete, repairing:', firstProblems.join('; '))
     yield { type: 'ping', percentage: 89 }
+    const keys = patchKeys(firstProblems)
     try {
-      const retryRaw = await routeCall(
-        systemInstruction,
-        `${userPrompt}\n\nIMPORTANT: your previous attempt was incomplete (${firstProblems.join('; ')}). Return the COMPLETE JSON with every section fully populated, exactly as specified.`,
-        'blueprint',
-        16000,
-      )
-      const retried = parseBlueprintJson(retryRaw)
-      if (blueprintProblems(retried).length < firstProblems.length) blueprint = applyPlan(bets && bets.length === 3 ? enforceBets(retried, bets) : retried)
+      if (keys === null) {
+        const retryRaw = await routeCall(
+          systemInstruction,
+          `${userPrompt}\n\nIMPORTANT: your previous attempt was incomplete (${firstProblems.join('; ')}). Return the COMPLETE JSON with every section fully populated, exactly as specified.`,
+          'blueprint',
+          16000,
+          { json: true },
+        )
+        const retried = parseBlueprintJson(retryRaw)
+        if (blueprintProblems(retried).length < firstProblems.length) blueprint = applyPlan(bets && bets.length === 3 ? enforceBets(retried, bets) : retried)
+      } else {
+        const patchRaw = await routeCall(
+          systemInstruction,
+          `${userPrompt}\n\nA Blueprint was already written for this person. Keep everything in it. These sections are too thin: ${firstProblems.join('; ')}.\n` +
+          `Current Blueprint (for consistency, do not repeat it): ${JSON.stringify({ profileMap: blueprint.profileMap, futurePaths: (blueprint.futurePaths ?? []).map((p) => ({ title: p.title, whyItFits: p.whyItFits })), strengths: blueprint.strengths, actions: blueprint.actions, roadmapMilestones: blueprint.roadmapMilestones })}\n\n` +
+          `Return ONLY a JSON object with exactly these keys, complete and following the schema: ${keys.join(', ')}.`,
+          'blueprint',
+          8000,
+          { json: true },
+        )
+        const patch = JSON.parse(extractJsonObject(patchRaw)) as Partial<Blueprint>
+        const merged = mergePatch(blueprint, patch, keys)
+        if (blueprintProblems(merged).length < firstProblems.length) blueprint = applyPlan(merged)
+      }
     } catch (retryErr) {
-      console.warn('Blueprint retry failed, keeping first attempt:', retryErr instanceof Error ? retryErr.message : retryErr)
+      console.warn('Blueprint repair failed, keeping first attempt:', retryErr instanceof Error ? retryErr.message : retryErr)
     }
   }
 
@@ -609,7 +658,8 @@ Your output is the first thing this person will read about their own career pote
         'You are a precise career capability-gap analyst. Return only valid JSON. Never invent evidence.',
         gapRecoveryPrompt,
         'blueprint',
-        4096
+        4096,
+        { json: true },
       );
       const recoveredClean = recovered
         .replace(/^\`\`\`(?:json)?\n?/m, '')

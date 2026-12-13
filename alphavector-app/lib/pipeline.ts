@@ -61,6 +61,21 @@ export function canResume(): boolean {
   try { return !!sessionStorage.getItem(STORE) } catch { return false }
 }
 
+// A finished, full-quality Blueprint is kept on this device for a week. Building again with exactly
+// the same projects and interests reuses it instead of spending another full AI run.
+const REUSE = 'alphavector.blueprint.reuse'
+const REUSE_MS = 7 * 24 * 60 * 60 * 1000
+interface Reuse { key: string; at: number; blueprint: Blueprint; careerAlpha: CareerAlphaIntelligence }
+function loadReuse(key: string): Reuse | null {
+  try {
+    const r = JSON.parse(localStorage.getItem(REUSE) ?? 'null') as Reuse | null
+    return r && r.key === key && Date.now() - r.at < REUSE_MS && r.blueprint?.analysisQuality?.tier !== 'lite' ? r : null
+  } catch { return null }
+}
+function saveReuse(r: Reuse) {
+  try { if (r.blueprint.analysisQuality?.tier !== 'lite') localStorage.setItem(REUSE, JSON.stringify(r)) } catch { /* full or unavailable */ }
+}
+
 let controller: AbortController | null = null
 
 /** Stop any analysis in flight and forget saved results (used by Cancel / start over). */
@@ -120,6 +135,15 @@ export async function runCareerPipeline(
     }
     // Stage 1: the agent team (evidence, career DNA, market, directions, growth) and the Orchestrator
     const key = keyOf(extractedData, interests)
+    const reused = loadReuse(key)
+    if (reused) {
+      activity({ source: 'system', status: 'info', label: 'Nothing changed since your last Blueprint', detail: 'Your projects and interests are the same, so your existing Blueprint was reused.' })
+      dispatch({ type: 'SET_CAREER_ALPHA', data: reused.careerAlpha })
+      dispatch({ type: 'SET_VALIDATED_DATA', data: { ...extractedData, interests } })
+      dispatch({ type: 'SET_BLUEPRINT_BACKGROUND', blueprint: reused.blueprint })
+      activity({ source: 'blueprint', status: 'done', label: 'Your Blueprint is ready' })
+      return
+    }
     const saved = loadCheckpoint(key)
     let careerAlpha: CareerAlphaIntelligence | null = saved?.careerAlpha ?? null
     let deepAnalysis: DeepAnalysis | null = saved?.deepAnalysis ?? null
@@ -188,7 +212,9 @@ export async function runCareerPipeline(
       } else if (event.type === 'complete') {
         dispatch({ type: 'SET_VALIDATED_DATA', data: validatedData })
         const analysisQuality = merge(analysis, isQuality(event.analysis) ? event.analysis : null)
-        dispatch({ type: 'SET_BLUEPRINT_BACKGROUND', blueprint: { ...(event.blueprint as object), careerAlpha, ...(deepAnalysis ? { deepAnalysis } : {}), ...(analysisQuality ? { analysisQuality } : {}) } as Blueprint })
+        const finished = { ...(event.blueprint as object), careerAlpha, ...(deepAnalysis ? { deepAnalysis } : {}), ...(analysisQuality ? { analysisQuality } : {}) } as Blueprint
+        dispatch({ type: 'SET_BLUEPRINT_BACKGROUND', blueprint: finished })
+        saveReuse({ key, at: Date.now(), blueprint: finished, careerAlpha: careerAlpha as CareerAlphaIntelligence })
         activity({ source: 'blueprint', status: 'done', label: 'Your Blueprint is ready' })
         completed = true
         checkpoint = null

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { refreshMarketData } from '@/lib/market/ingest'
 
-// Daily check; each source refreshes only when its own cadence (default every 10 days) has passed.
+// Daily job-board crawl. The market itself is no longer scanned inside the app: a weekly scheduled
+// scan outside the app updates lib/market/landscape.json, so no AI tokens are spent here on market data.
 // Vercel Cron sends "Authorization: Bearer $CRON_SECRET"; without the secret configured the route refuses to run.
 export const maxDuration = 300
 
@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  const summary = await refreshMarketData({ trigger: 'cron', budgetMs: 150_000 })
-  // Company job boards ride on the same daily run (the plan allows only two cron jobs). Never blocks the market refresh.
+  const { LANDSCAPE } = await import('@/lib/market/landscape')
+  const summary = { market: 'static landscape', scannedAt: LANDSCAPE.scannedAt, nextScanDue: LANDSCAPE.nextScanDue }
   let jobs: unknown = null
   try {
     const { crawlJobs } = await import('@/lib/jobs/crawl')

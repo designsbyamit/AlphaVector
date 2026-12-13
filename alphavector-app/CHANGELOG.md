@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-13 (2): Static market landscape, lower token cost
+
+### Market
+- The market is no longer scanned inside the app. `lib/market/landscape.json` holds 15 design career directions, 12 organisation types (product, GCC, IT services, consulting, agencies, startups, BFSI, healthcare, government, e-commerce, edtech, manufacturing), demand by experience band, India salary bands and 40 dated sources. A weekly scheduled scan outside the app updates it.
+- The Market Intelligence agent (one of the longest AI calls) is replaced by `landscapeGraph`, which builds the same MarketGraph with no AI call. The market briefing for agents and the student plan reads the landscape. The daily cron no longer refreshes market data (job boards still crawl).
+- `lib/market/landscape.test.ts` validates the file and every citation.
+
+### Token cost
+- Every request logs per-call tokens (input, output, thinking) and an estimated cost (`ops.token_usage`); `/api/health` shows average tokens and cost per Blueprint over 7 days.
+- JSON mode on every JSON call, so fewer malformed replies and retries.
+- A thin Blueprint is patched section by section instead of regenerated in full (full rewrite only when paths are missing).
+- Evidence sorting uses a cheaper model with low thinking; growth planning and refine use low thinking. Judgement calls are unchanged.
+- Prompts drop raw resume text and empty fields; the direction generator gets a slimmed market view.
+- Building again with identical inputs reuses the last full-quality Blueprint on that device for 7 days.
+- Daily limit of new analyses per person: 5 without an account, 10 signed in (BLUEPRINT_DAILY_LIMIT, BLUEPRINT_DAILY_LIMIT_SIGNED_IN).
+
 ## 2026-12-13: AI fallback, lighter-analysis notice, sign-in fixes
 
 ### AI providers

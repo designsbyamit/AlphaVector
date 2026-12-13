@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { callValidated } from '@/lib/v02-agents'
+import { callValidated, leanCall } from '@/lib/v02-agents'
 import { factsOf } from '@/lib/experience'
 import { normalizeExtracted } from '@/lib/extracted-shape'
 import { CATALOG, catalogById, catalogPrompt, matchCatalog } from '@/lib/resources-catalog'
@@ -84,7 +84,7 @@ Return exactly: {"paths":[{"direction":string (exact title from above),"gaps":[{
     const parsed = growthSchema.parse(o)
     if (parsed.paths.length === 0) throw new Error('No paths returned')
     return parsed
-  }, 9000)
+  }, 9000, leanCall)
   const evidenced = [
     ...dna.strongestCapabilities, ...dna.distinctiveStrengths, ...dna.transferableCapabilities,
   ].map((c) => ({ name: c.name, level: c.score })).concat(g.capabilities.map((c) => ({ name: c.name, level: c.level })))

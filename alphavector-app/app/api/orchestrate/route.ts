@@ -10,6 +10,7 @@ import { saveWorkingRun } from '@/lib/analysis-store'
 import { getSession } from '@/lib/auth'
 import { friendlyProviderError, withProviderTrace } from '@/lib/router'
 import { qualityOf, alertLiteAnalysis } from '@/lib/ops-alert'
+import { requesterKey, takeDailyRun, recordUsage } from '@/lib/usage'
 import { normalizeExtracted } from '@/lib/extracted-shape'
 import type { ExtractedCareerData } from '@/types/wingspan'
 
@@ -38,6 +39,11 @@ export async function POST(req: NextRequest) {
   const data = normalizeExtracted(body.extractedData)
   const interests = Array.isArray(body.interests) ? body.interests : []
   const session = await getSession().catch(() => null)
+  const requester = requesterKey(req.headers, session?.userId)
+  const gate = await takeDailyRun(requester, !!session)
+  if (!gate.ok) {
+    return new Response(JSON.stringify({ error: `You have built ${gate.used} Blueprints in the last 24 hours, the daily limit${session ? '' : ' without an account'}. Please come back tomorrow${session ? '' : ', or create a free account for a higher limit'}.` }), { status: 429, headers: { 'Content-Type': 'application/json' } })
+  }
   const encoder = new TextEncoder()
 
   const stream = new ReadableStream({
@@ -46,7 +52,7 @@ export async function POST(req: NextRequest) {
         controller.enqueue(encoder.encode(`event: ${type}\ndata: ${JSON.stringify({ type, ...payload })}\n\n`))
       try {
         const startedAt = Date.now()
-        const { value: result, providers } = await withProviderTrace(async () => {
+        const { value: result, providers, usage } = await withProviderTrace(async () => {
         try {
           const agentsDone = deadline((async () => {
           const run = await runAgents(data, interests, (id, status, note) => {
@@ -89,6 +95,7 @@ export async function POST(req: NextRequest) {
           return { payload: { careerAlpha, observations: careerAlpha.observations ?? [], deepAnalysis: null, bets: null }, fellBack: true }
         }
         })
+        await recordUsage('orchestrate', usage, requester, session?.userId)
         const analysis = qualityOf(providers, result.fellBack ? ['Agent team did not finish; single-call analysis used'] : [])
         if (analysis.tier === 'lite') await alertLiteAnalysis({ route: 'orchestrate', reasons: analysis.reasons, userId: session?.userId })
         send('complete', { ...result.payload, analysis })

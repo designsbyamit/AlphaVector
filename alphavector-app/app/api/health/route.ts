@@ -28,6 +28,15 @@ export async function GET() {
     results.LITE_ANALYSIS_LAST = lite.lastAt ?? 'never'
     results.OPS_ALERT_LAST = lite.lastAlertAt ?? 'never'
   } catch (e) { results.LITE_ANALYSIS_24H = 'unknown: ' + String(e).slice(0, 80) }
+  try {
+    const { usageSummary } = await import('@/lib/usage')
+    const u = await usageSummary()
+    results.BLUEPRINTS_7D = String(u.runs)
+    results.AVG_TOKENS_PER_BLUEPRINT = `${u.avgTokensIn} in, ${u.avgTokensOut} out (incl. thinking)`
+    results.AVG_EST_COST_PER_BLUEPRINT = `$${u.avgEstUsd}`
+    const { LANDSCAPE } = await import('@/lib/market/landscape')
+    results.MARKET_LANDSCAPE = `scanned ${LANDSCAPE.scannedAt}, next due ${LANDSCAPE.nextScanDue}, ${LANDSCAPE.sources.length} sources`
+  } catch (e) { results.BLUEPRINTS_7D = 'unknown: ' + String(e).slice(0, 80) }
 
   // NOTE: no live API calls here — use /api/health?test=1 for live testing
   const { searchParams } = new URL('https://x.x?' + (process.env.NODE_ENV ?? ''))

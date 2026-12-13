@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { aggregatorAgent, careerAlphaAgent, marketIntelligenceAgent, careerDirectionGenerator } from '@/lib/v02-agents'
+import { aggregatorAgent, careerAlphaAgent, careerDirectionGenerator } from '@/lib/v02-agents'
+import { landscapeGraph } from '@/lib/market/landscape'
 import { saveWorkingRun, type StageTiming } from '@/lib/analysis-store'
 import { getSession } from '@/lib/auth'
 import { db } from '@/lib/db'
@@ -34,8 +35,8 @@ export async function POST(req: NextRequest) {
     stage = 'CAREER_ALPHA'
     const careerDNA = await timed(stageTimings, stage, () => careerAlphaAgent(evidenceGraph, data, interests))
     stage = 'MARKET_INTELLIGENCE'
-    const marketGraph = await timed(stageTimings, stage, () =>
-      marketIntelligenceAgent([...(data.geographySignals ?? []), ...(data.footprintSignals ?? [])]),
+    const marketGraph = await timed(stageTimings, stage, async () =>
+      landscapeGraph([...interests, ...data.timeline.map((t) => t.role), ...(data.skills ?? [])], null, data.geographySignals ?? []),
     )
     stage = 'DIRECTION_GENERATOR'
     const careerMap = await timed(stageTimings, stage, () => careerDirectionGenerator(careerDNA, marketGraph))

@@ -1,11 +1,12 @@
 import { z } from 'zod'
-import { aggregatorAgent, careerAlphaAgent, marketIntelligenceAgent, careerDirectionGenerator, callValidated } from '@/lib/v02-agents'
+import { aggregatorAgent, careerAlphaAgent, careerDirectionGenerator, callValidated } from '@/lib/v02-agents'
 import { factsOf, groundingRules } from '@/lib/experience'
 import { normalizeExtracted } from '@/lib/extracted-shape'
 import { computeArchetypeFingerprint } from '@/lib/career-alpha'
 import { getMarketBriefing, type MarketBriefing } from '@/lib/market/context'
 import { WEIGHTS, SELECTION } from '@/lib/career-scoring'
 import { fieldsFor } from '@/lib/role-taxonomy'
+import { landscapeGraph, LANDSCAPE } from '@/lib/market/landscape'
 import type { GrowthPlan } from '@/lib/growth-agent'
 export { betsFrom, type Bet } from '@/lib/bets'
 import type { ExtractedCareerData, CareerAlphaIntelligence, CareerStage } from '@/types/wingspan'
@@ -49,7 +50,9 @@ export async function runAgents(rawData: ExtractedCareerData, interests: string[
     async () => {
       const briefing = await getMarketBriefing(hints)
       briefingOut.briefing = briefing
-      return marketIntelligenceAgent(hints, briefing.lines, fieldsFor(data.timeline.map((t) => t.role), interests))
+      // The market comes from the stored landscape (researched weekly outside the app), not an AI call.
+      const fields = [...fieldsFor(data.timeline.map((t) => t.role), interests), ...interests, ...data.timeline.map((t) => t.role), ...data.projects.map((p) => `${p.name ?? ''} ${p.industry ?? ''}`), ...(data.skills ?? [])]
+      return landscapeGraph(fields, data.timeline.length ? facts.seniority : 'student', hints)
     },
     (m) => `Assessed ${m.directions.length} career directions against market signals`)
   const personP = (async () => {
@@ -311,7 +314,7 @@ export function buildDeepAnalysis(run: AgentRun, out: OrchestratorOutput, orches
     },
     market: {
       basis: run.marketData && run.marketData.observations > 0
-        ? `Grounded in ${run.marketData.observations} dated observations from ${run.marketData.sources} published sources${run.marketData.latest ? ` (latest ${run.marketData.latest.toISOString().slice(0, 7)})` : ''}, refreshed about every 10 days. Where the data is silent the agent uses general market knowledge.`
+        ? `Grounded in a market landscape of ${LANDSCAPE.directions.length} design career directions and ${LANDSCAPE.sources.length} published sources (reports, hiring indices, salary data and employer ratings), last scanned ${LANDSCAPE.scannedAt} and refreshed weekly.`
         : "Based on the model's general market knowledge; no stored market data was available for this run.",
       directions: top(rankedMarket, 14).map((x) => ({
         name: x.name, demand: Math.round(x.currentDemand), momentum: Math.round(x.momentum),

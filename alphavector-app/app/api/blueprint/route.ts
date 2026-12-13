@@ -3,6 +3,7 @@ import { NextRequest } from 'next/server'
 import { streamBlueprint } from '@/lib/claude'
 import { friendlyProviderError, withProviderTrace, providersSoFar } from '@/lib/router'
 import { qualityOf, alertLiteAnalysis } from '@/lib/ops-alert'
+import { requesterKey, recordUsage } from '@/lib/usage'
 import { getSession } from '@/lib/auth'
 import { ValidatedCareerData, CareerAlphaIntelligence } from '@/types/wingspan'
 import { mockBlueprint } from '@/lib/mock-data'
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
   const stream = new ReadableStream({
     async start(controller) {
       try {
-        await withProviderTrace(async () => {
+        const { usage } = await withProviderTrace(async () => {
           for await (const event of streamBlueprint(validatedData, careerAlpha, bets, growth)) {
             // 'ping' events are keepalives — still send them so the connection stays open
             // but update percentage so the client's progress bar moves
@@ -80,6 +81,7 @@ export async function POST(req: NextRequest) {
             controller.enqueue(encoder.encode(`event: ${event.type}\ndata: ${JSON.stringify(out)}\n\n`))
           }
         })
+        await recordUsage('blueprint', usage, requesterKey(req.headers, session?.userId), session?.userId)
       } catch (err) {
         console.error('Blueprint error:', err)
         const errLine = `event: error\ndata: ${JSON.stringify({ type: 'error', error: friendlyProviderError(err) })}\n\n`

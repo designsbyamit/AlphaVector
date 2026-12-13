@@ -8,7 +8,7 @@ import { ExtractedCareerData, CareerAlphaIntelligence, CareerStage } from '@/typ
 import { loadCacheEntry, updateCacheDimensions, CacheEntry, CacheDimensionEntry } from '@/lib/career-alpha-cache'
 
 async function generateContent(systemPrompt: string, userPrompt: string): Promise<string> {
-  return routeCall(systemPrompt, userPrompt, 'analysis', 4096)
+  return routeCall(systemPrompt, userPrompt, 'analysis', 4096, { json: true })
 }
 
 // ── Archetype Fingerprint ──────────────────────────────────────────────────

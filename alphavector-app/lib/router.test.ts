@@ -108,3 +108,29 @@ test('only Gemini and a finished agent team count as the full analysis', () => {
   assert.equal(qualityOf(['gemini'], ['Agent team did not finish']).tier, 'lite')
   assert.deepEqual(mergeQuality({ tier: 'full', reasons: [] }, { tier: 'lite', reasons: ['x'] }), { tier: 'lite', reasons: ['x'] })
 })
+
+import { patchKeys, mergePatch } from './claude'
+import { compact } from './v02-agents'
+import { totals } from './usage'
+import { labelOf } from './router'
+
+test('thin Blueprint sections are patched; missing paths still trigger a full rewrite', () => {
+  assert.deepEqual(patchKeys(['strengths has 2 items, at least 3 are required', 'roadmapMilestones needs at least 3 phases']), ['strengths', 'roadmapMilestones'])
+  assert.equal(patchKeys(['futurePaths has 1 items, exactly 3 are required']), null)
+  const bp = { strengths: [1, 2], actions: { immediate: [1], mediumTerm: [1, 2] } } as never
+  const merged = mergePatch(bp, { strengths: [1, 2, 3], actions: { immediate: [1, 2, 3, 4], mediumTerm: [] } } as never, ['strengths', 'actions']) as unknown as { strengths: number[]; actions: { immediate: number[]; mediumTerm: number[] } }
+  assert.equal(merged.strengths.length, 3)
+  assert.equal(merged.actions.immediate.length, 4)
+  assert.equal(merged.actions.mediumTerm.length, 2, 'a thinner patched list never replaces a fuller one')
+})
+
+test('prompt payloads drop raw text and empty fields but keep ids that later agents cite', () => {
+  const c = compact({ rawText: 'x'.repeat(4000), timeline: [{ id: 'r1', role: 'Designer', description: '', confirmed: true, tags: [] }], skills: [] }) as Record<string, unknown>
+  assert.deepEqual(c, { timeline: [{ id: 'r1', role: 'Designer' }] })
+})
+
+test('cost estimate bills thinking as output and labels calls by agent name', () => {
+  const t = totals([{ label: 'a', provider: 'gemini', model: 'm', input: 1_000_000, output: 100_000, thoughts: 100_000 }], new Date('2026-12-15'))
+  assert.equal(t.estUsd, 0.75 + 0.2 * 3.75)
+  assert.equal(labelOf('You are Aggregator Agent v0.2. Extract evidence'), 'Aggregator Agent v0.2')
+})
