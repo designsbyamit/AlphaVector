@@ -8,8 +8,8 @@ import { computeCareerAlpha } from '@/lib/career-alpha'
 import { growthAgent, fallbackGrowth } from '@/lib/growth-agent'
 import { saveWorkingRun } from '@/lib/analysis-store'
 import { getSession } from '@/lib/auth'
-import { friendlyProviderError, withProviderTrace } from '@/lib/router'
-import { qualityOf, alertLiteAnalysis } from '@/lib/ops-alert'
+import { friendlyProviderError, isBillingError, withProviderTrace } from '@/lib/router'
+import { qualityOf, alertLiteAnalysis, alertAiDown } from '@/lib/ops-alert'
 import { requesterKey, takeDailyRun, recordUsage } from '@/lib/usage'
 import { normalizeExtracted } from '@/lib/extracted-shape'
 import type { ExtractedCareerData } from '@/types/wingspan'
@@ -101,6 +101,7 @@ export async function POST(req: NextRequest) {
         send('complete', { ...result.payload, analysis })
       } catch (err) {
         console.error('Orchestrate error:', err)
+        if (isBillingError(err)) await alertAiDown({ route: 'orchestrate', error: err instanceof Error ? err.message : String(err), userId: session?.userId })
         send('error', { error: friendlyProviderError(err) })
       } finally {
         controller.close()

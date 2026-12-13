@@ -1,8 +1,8 @@
 // app/api/blueprint/route.ts
 import { NextRequest } from 'next/server'
 import { streamBlueprint } from '@/lib/claude'
-import { friendlyProviderError, withProviderTrace, providersSoFar } from '@/lib/router'
-import { qualityOf, alertLiteAnalysis } from '@/lib/ops-alert'
+import { friendlyProviderError, isBillingError, withProviderTrace, providersSoFar } from '@/lib/router'
+import { qualityOf, alertLiteAnalysis, alertAiDown } from '@/lib/ops-alert'
 import { requesterKey, recordUsage } from '@/lib/usage'
 import { getSession } from '@/lib/auth'
 import { ValidatedCareerData, CareerAlphaIntelligence } from '@/types/wingspan'
@@ -84,6 +84,7 @@ export async function POST(req: NextRequest) {
         await recordUsage('blueprint', usage, requesterKey(req.headers, session?.userId), session?.userId)
       } catch (err) {
         console.error('Blueprint error:', err)
+        if (isBillingError(err)) await alertAiDown({ route: 'blueprint', error: err instanceof Error ? err.message : String(err), userId: session?.userId })
         const errLine = `event: error\ndata: ${JSON.stringify({ type: 'error', error: friendlyProviderError(err) })}\n\n`
         controller.enqueue(encoder.encode(errLine))
       } finally {

@@ -107,9 +107,15 @@ export function isRetryableProviderError(e: unknown): boolean {
     /quota|rate.?limit|resource_exhausted|unavailable|overloaded|not found|not supported|permission|deadline|timeout|timed out|abort|fetch failed/.test(msg)
 }
 
+/** The AI account is out of credits or billing is off: no retry helps until the owner tops up. */
+export function isBillingError(e: unknown): boolean {
+  return /\b402\b|payment required|prepayment|credits are depleted|billing/i.test(e instanceof Error ? e.message : String(e))
+}
+
 /** A message that is safe to show people. Raw provider errors stay in the logs. */
 export function friendlyProviderError(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e)
+  if (isBillingError(e)) return 'Our AI service is paused for a short while. Please try again in a few hours. Your projects are saved.'
   if (/429|quota|rate.?limit|resource_exhausted/i.test(msg)) {
     return 'Our AI service is at capacity right now. Please try again in a few minutes.'
   }

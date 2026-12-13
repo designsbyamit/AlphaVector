@@ -27,6 +27,8 @@ export async function GET() {
     results.LITE_ANALYSIS_24H = String(lite.last24h)
     results.LITE_ANALYSIS_LAST = lite.lastAt ?? 'never'
     results.OPS_ALERT_LAST = lite.lastAlertAt ?? 'never'
+    const { db } = await import('@/lib/db')
+    results.AI_DOWN_24H = String(await db.auditEvent.count({ where: { action: 'ops.ai_down', createdAt: { gte: new Date(Date.now() - 86_400_000) } } }))
   } catch (e) { results.LITE_ANALYSIS_24H = 'unknown: ' + String(e).slice(0, 80) }
   try {
     const { usageSummary } = await import('@/lib/usage')
