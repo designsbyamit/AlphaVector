@@ -302,7 +302,7 @@ export function BlueprintScreen() {
                     <p className="font-semibold text-[var(--text-primary)]">This is the lighter analysis</p>
                     <p className="text-[var(--text-muted)] mt-1">
                       Our deep analysis was at capacity, so a faster backup model built this Blueprint. It compared fewer career directions and some detail is thinner.
-                      We have been notified and are upgrading capacity to improve the analysis. Build your Blueprint again later for the full version.
+                      We have been notified and are upgrading capacity to improve the analysis. Use Recalibrate later to get the full version.
                     </p>
                   </div>
                   <button

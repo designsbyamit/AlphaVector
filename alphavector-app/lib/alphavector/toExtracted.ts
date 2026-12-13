@@ -32,7 +32,8 @@ export function buildExtractedData(inputs: Inputs, now = new Date().getFullYear(
 
   const timeline: TimelineEntry[] = role || years > 0
     ? [{
-        id: 'current', role: role || 'Practitioner', company: t(about.organisation) || 'Current',
+        // Placeholders must not read as facts: no invented employer name when none was given.
+        id: 'current', role: role || 'Practitioner', company: t(about.organisation),
         startDate: String(now - years), endDate: 'Present', confirmed: true,
         description: years > 0 ? `${years} years of professional experience, as reported by the person.` : undefined,
       }]
