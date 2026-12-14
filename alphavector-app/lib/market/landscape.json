@@ -65,7 +65,11 @@
     { "id": "roberthalf-2026", "publisher": "Robert Half", "title": "UX designer salary in 2026", "url": "https://www.roberthalf.com/us/en/insights/career-development/hot-job-ux-designer", "published": "2026", "type": "labour_market", "region": "Global", "reliability": 0.6 },
     { "id": "zinnov-ai-jobs", "publisher": "Zinnov", "title": "8 new AI jobs in GCCs that need a new hiring playbook", "url": "https://zinnov.com/centers-of-excellence/8-new-ai-jobs-in-gccs-that-need-a-new-hiring-playbook-blog/", "published": "2026", "type": "industry", "region": "India", "reliability": 0.65 },
     { "id": "verified-insider-2026", "publisher": "Verified Insider (design recruiter newsletter)", "title": "Product Design in 2026 FAQ", "url": "https://verifiedinsider.substack.com/p/product-design-in-2026-faq", "published": "2026", "type": "expert", "region": "Global", "reliability": 0.5 },
-    { "id": "linkedin-skills-2030", "publisher": "LinkedIn India (Business Today India@100)", "title": "AI jobs rise 51% in India; 75% of job skills could change by 2030", "url": "https://www.businesstoday.in/india-at-100/story/ai-jobs-rise-51-in-india-but-75-of-job-skills-could-change-by-2030-linkedin-india-head-550758-2026-08-22", "published": "2026-08-22", "type": "labour_market", "region": "India", "reliability": 0.7 }
+    { "id": "linkedin-skills-2030", "publisher": "LinkedIn India (Business Today India@100)", "title": "AI jobs rise 51% in India; 75% of job skills could change by 2030", "url": "https://www.businesstoday.in/india-at-100/story/ai-jobs-rise-51-in-india-but-75-of-job-skills-could-change-by-2030-linkedin-india-head-550758-2026-08-22", "published": "2026-08-22", "type": "labour_market", "region": "India", "reliability": 0.7 },
+    { "id": "indeed-india-oct-2026", "publisher": "Indeed Hiring Lab (reported by Business Today)", "title": "India job postings, October 2026", "url": "https://www.businesstoday.in/jobs/story/banking-jobs-jump-52-software-jobs-fall-12-whats-really-happening-in-indias-job-market-569222-2026-11-24", "published": "2026-11-24", "type": "labour_market", "region": "India", "reliability": 0.8 },
+    { "id": "ai-designer-openings-dec-2026", "publisher": "FourWeekMBA AI jobs tracker", "title": "389 open designers in AI (10 December 2026)", "url": "https://fourweekmba.com/ai-389-open-designers-in-ai-anduril-has-67/", "published": "2026-12-10", "type": "weak_signal", "region": "Global", "reliability": 0.5 },
+    { "id": "holdco-headcount-2026", "publisher": "BestMediaInfo", "title": "WPP, Omnicom and Dentsu cut thousands of jobs; Publicis moves the other way", "url": "https://bestmediainfo.com/mediainfo/advertising/wpp-omnicom-ipg-and-dentsu-cut-thousands-of-jobs-publicis-moves-the-other-way-12482264", "published": "2026-09-02", "type": "industry", "region": "Global", "reliability": 0.7 },
+    { "id": "deloitte-india-2026", "publisher": "Analytics India Magazine", "title": "Deloitte's plans to hire 50,000 in India may be part of an AI workforce reset", "url": "https://analyticsindiamag.com/ai-features/deloittes-plans-to-hire-50000-in-india-may-be-part-of-ai-workforce-reset/", "published": "2026-04-22", "type": "employer", "region": "India", "reliability": 0.6 }
   ],
   "orgTypes": [
     { "id": "product", "label": "Product and SaaS companies", "outlook": "stable", "designHiring": "Fewer, more senior product designers who ship with AI tools and code; leaders who stay hands-on.", "juniorFriendly": 30, "signals": [
@@ -89,10 +93,12 @@
       { "sourceId": "ambitionbox-ratings", "statement": "Employee ratings at large IT services firms cluster around 3.4 to 3.7 out of 5, close to the sector average of 3.6.", "directionality": "uncertain" }
     ] },
     { "id": "consulting", "label": "Consulting houses and Big Four design practices", "outlook": "stable", "designHiring": "Service design, experience strategy and product design for client transformation, now including agentic service design.", "juniorFriendly": 40, "signals": [
-      { "sourceId": "accenture-song-2026", "statement": "Accenture Song runs about 70 studios with 4,000+ designers, and its 2026 service design roles ask for AI, conversational and agentic service work; Accenture headcount recovered to about 799,000 by Q3 FY26.", "directionality": "positive" }
+      { "sourceId": "accenture-song-2026", "statement": "Accenture Song runs about 70 studios with 4,000+ designers, and its 2026 service design roles ask for AI, conversational and agentic service work; Accenture headcount recovered to about 799,000 by Q3 FY26.", "directionality": "positive" },
+      { "sourceId": "deloitte-india-2026", "statement": "Deloitte plans to hire 50,000 people in India, mainly AI and data talent.", "directionality": "positive" }
     ] },
     { "id": "agency", "label": "Design studios and creative or advertising agencies", "outlook": "shrinking", "designHiring": "Brand, campaign and visual design under strong AI cost pressure; clients moving production in-house.", "juniorFriendly": 50, "signals": [
-      { "sourceId": "agency-ai-2026", "statement": "US advertising agency employment fell about 12% between November 2022 and August 2026, and some Indian brands have moved creative production in-house onto AI tools.", "directionality": "negative" }
+      { "sourceId": "agency-ai-2026", "statement": "US advertising agency employment fell about 12% between November 2022 and August 2026, and some Indian brands have moved creative production in-house onto AI tools.", "directionality": "negative" },
+      { "sourceId": "holdco-headcount-2026", "statement": "WPP headcount fell about 10% since end 2024 and Omnicom with IPG shed about 8,200 roles, though Publicis grew.", "directionality": "negative" }
     ] },
     { "id": "startup", "label": "Startups", "outlook": "stable", "designHiring": "Small teams wanting designers who build, prototype in code and cover brand plus product.", "juniorFriendly": 45, "signals": [
       { "sourceId": "teamlease-eo-h2fy27", "statement": "E-commerce and tech startups lead TeamLease's hiring outlook for October 2026 to March 2027, with net employment change of 12.6%.", "directionality": "positive" },
@@ -104,7 +110,8 @@
       { "sourceId": "quess-gcc-dec-2026", "statement": "BFSI is the largest GCC sector in India with about 755,000 professionals.", "directionality": "positive" },
       { "sourceId": "naukri-jobspeak-novdec-2026", "statement": "BFSI hiring rose 4% in October to November 2026 with fresher hiring up 21%, while insurance hiring fell 15%.", "directionality": "uncertain" },
       { "sourceId": "bfsi-handigital-2026", "statement": "BFSI hiring in India is expected to grow 8 to 9% a year in 2026-27, led by GCCs, IT services and specialist providers.", "directionality": "positive" },
-      { "sourceId": "bfsi-design-jobs-2026", "statement": "Banks are hiring senior UX designers to build and govern bank-wide design systems.", "directionality": "positive" }
+      { "sourceId": "bfsi-design-jobs-2026", "statement": "Banks are hiring senior UX designers to build and govern bank-wide design systems.", "directionality": "positive" },
+      { "sourceId": "indeed-india-oct-2026", "statement": "Banking and finance job postings rose 52% over the three months to October 2026.", "directionality": "positive" }
     ] },
     { "id": "healthcare", "label": "Hospitals, health systems and health tech", "outlook": "growing", "designHiring": "Service designers and design strategists first, then researchers and UX designers; domain experience valued.", "juniorFriendly": 33, "signals": [
       { "sourceId": "quess-health-gcc-2026", "statement": "Healthcare GCCs in India are expected to open about 67,000 roles in 2026, mostly for people with 3 to 12 years of experience; entry-level hiring fell 12.4% in Q2 2026.", "directionality": "positive" },
@@ -143,7 +150,7 @@
       "futureThesis": "Product design survives as a smaller, more senior function: teams want designers who decide, prototype in code and ship, while routine screen work is absorbed by AI tools.",
       "invalidationRisks": ["PMs and engineers cover basic UI with AI tools, shrinking design headcount further", "Hiring stays concentrated at senior level, so early-career supply keeps outpacing openings"],
       "horizon": "1-3_years", "confidence": 0.75,
-      "bands": { "student": 30, "early": 35, "mid": 68, "senior": 76, "leader": 50 },
+      "bands": { "student": 30, "early": 34, "mid": 68, "senior": 76, "leader": 50 },
       "orgTypes": { "product": 75, "gcc": 72, "it_services": 45, "consulting": 55, "agency": 40, "startup": 60, "bfsi": 65, "healthcare": 50, "government": 45, "ecommerce": 70, "edtech": 45, "manufacturing": 35 },
       "salaryIndia": { "early": "₹3.5-12 LPA", "mid": "₹12-22 LPA", "senior": "₹20-38 LPA", "note": "Levels.fyi median total pay about ₹20 LPA (25th to 75th percentile ₹12-37 LPA); AmbitionBox UX designer typical ₹12.5-14 LPA.", "sourceIds": ["levels-pd-india", "ambitionbox-ux-2026", "payscale-spd-2026", "naukri-fresher-pay"] },
       "evidence": [
@@ -151,7 +158,8 @@
         { "sourceId": "lenny-2026-late", "signal": "Open product design roles at tech companies hit a record low of about 1,900, down 28% in a year; US product designer hires fell from about 27,600 in 2022 to about 12,600.", "directionality": "negative", "horizon": "current", "magnitude": 0.8 },
         { "sourceId": "figma-hiring-2026", "signal": "47% of design hiring managers said demand for designers rose, 35% steady and 18% lower; 56% are adding senior designers versus 25% hiring juniors.", "directionality": "positive", "horizon": "current", "magnitude": 0.5 },
         { "sourceId": "wef-foj-2025", "signal": "Employers ranked UI and UX designers among the fastest-growing roles to 2030.", "directionality": "positive", "horizon": "3-5_years", "magnitude": 0.5 },
-        { "sourceId": "nng-sou-2026", "signal": "UX team sizes are stabilising, but supply of aspiring UX professionals still outpaces openings, especially at junior level.", "directionality": "uncertain", "horizon": "current", "magnitude": 0.4 }
+        { "sourceId": "nng-sou-2026", "signal": "UX team sizes are stabilising, but supply of aspiring UX professionals still outpaces openings, especially at junior level.", "directionality": "uncertain", "horizon": "current", "magnitude": 0.4 },
+        { "sourceId": "foundit-nov-2026", "signal": "Indian SaaS hiring for 0 to 3 years fell 11% in 2026 while 7 to 10 years rose 11%.", "directionality": "negative", "horizon": "current", "magnitude": 0.4 }
       ]
     },
     {
@@ -175,7 +183,8 @@
         { "sourceId": "foundit-gcc-2026", "signal": "64% of new GCC roles in India ask for AI, data or automation skills, up from 11% in 2021.", "directionality": "positive", "horizon": "current", "magnitude": 0.8 },
         { "sourceId": "ux4g-2026", "signal": "Digital India Corporation advertised senior UI/UX roles to design conversational assistants and agentic platforms for public services.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 },
         { "sourceId": "linkedin-india-2026", "signal": "India added about 311,000 AI-related jobs since 2023; AI-led roles top LinkedIn's Jobs on the Rise India 2026.", "directionality": "positive", "horizon": "current", "magnitude": 0.6 },
-        { "sourceId": "inc42-q3-2026", "signal": "63% of surveyed institutional investors said Indian AI valuations have risen beyond comfortable levels.", "directionality": "negative", "horizon": "1-3_years", "magnitude": 0.4 }
+        { "sourceId": "inc42-q3-2026", "signal": "63% of surveyed institutional investors said Indian AI valuations have risen beyond comfortable levels.", "directionality": "negative", "horizon": "1-3_years", "magnitude": 0.4 },
+        { "sourceId": "ai-designer-openings-dec-2026", "signal": "About 389 designer roles were open across 74 AI companies in December 2026, led by Anduril, Stripe, OpenAI and Figma.", "directionality": "positive", "horizon": "current", "magnitude": 0.4 }
       ]
     },
     {
@@ -306,10 +315,11 @@
       "bands": { "student": 50, "early": 45, "mid": 45, "senior": 45, "leader": 40 },
       "orgTypes": { "product": 40, "gcc": 25, "it_services": 25, "consulting": 35, "agency": 68, "startup": 45, "bfsi": 30, "healthcare": 20, "government": 25, "ecommerce": 65, "edtech": 45, "manufacturing": 30 },
       "evidence": [
-        { "sourceId": "wef-foj-2027", "signal": "Graphic designers appear among occupations employers expect to decline to 2032.", "directionality": "negative", "horizon": "3-5_years", "magnitude": 0.7 },
+        { "sourceId": "wef-foj-2027", "signal": "Employers expect AI displacement to reach some forms of digital and creative work by 2032.", "directionality": "negative", "horizon": "3-5_years", "magnitude": 0.5 },
         { "sourceId": "wef-foj-2025", "signal": "Graphic designers moved into the fastest-declining roles list, a reversal from the previous edition.", "directionality": "negative", "horizon": "3-5_years", "magnitude": 0.6 },
         { "sourceId": "agency-ai-2026", "signal": "US advertising agency employment fell about 12% between late 2022 and August 2026.", "directionality": "negative", "horizon": "current", "magnitude": 0.5 },
-        { "sourceId": "figma-hiring-2026", "signal": "58% of hiring managers still rank visual polish among the top five skills they hire for.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 }
+        { "sourceId": "figma-hiring-2026", "signal": "58% of hiring managers still rank visual polish among the top five skills they hire for.", "directionality": "positive", "horizon": "current", "magnitude": 0.3 },
+        { "sourceId": "holdco-headcount-2026", "signal": "WPP and Omnicom with IPG cut thousands of roles between 2024 and mid 2026 amid account losses, mergers and wider AI use.", "directionality": "negative", "horizon": "current", "magnitude": 0.5 }
       ]
     },
     {
@@ -464,7 +474,7 @@
     { "sourceId": "figma-hiring-2026", "statement": "56% of design hiring managers report rising demand for senior designers, against 25% hiring more juniors.", "region": "Global", "observedAt": "2026-02", "topics": ["design", "senior", "entry"] },
     { "sourceId": "figma-hiring-2026", "statement": "82% of design leaders say their need for designers increased or held steady in 2026.", "region": "Global", "observedAt": "2026-02", "topics": ["design"] },
     { "sourceId": "nng-sou-2026", "statement": "UX hiring is stabilising, but supply of aspiring UX professionals still outpaces open roles, especially at junior level.", "region": "Global", "observedAt": "2026-01", "topics": ["design", "entry"] },
-    { "sourceId": "wef-foj-2027", "statement": "Employers expect 89 million net new jobs by 2032, with web developers (-22%), software testers (-16%) and graphic designers among declining roles.", "region": "Global", "observedAt": "2026-12", "topics": ["ai", "design", "all roles"] },
+    { "sourceId": "wef-foj-2027", "statement": "Employers expect 89 million net new jobs by 2032, with web developers (-22%) and software testers (-16%) declining and displacement reaching some digital and creative work.", "region": "Global", "observedAt": "2026-12", "topics": ["ai", "design", "all roles"] },
     { "sourceId": "nasscom-zinnov-gcc-2026", "statement": "India had 2,117 GCCs employing about 2.36 million professionals in FY2026.", "region": "India", "observedAt": "2026-05", "topics": ["gcc"] },
     { "sourceId": "foundit-gcc-2026", "statement": "GCC hiring in India is projected at about 510,000 jobs in 2026; 64% of new GCC roles need AI, data or automation skills.", "region": "India", "observedAt": "2026-07", "topics": ["gcc", "ai"] },
     { "sourceId": "teamlease-gcc-2026", "statement": "Mid-to-senior talent made up more than 77% of GCC hiring in FY2026.", "region": "India", "observedAt": "2026-06", "topics": ["gcc", "senior"] },
@@ -485,6 +495,10 @@
     { "sourceId": "linkedin-india-2026", "statement": "India added about 311,000 AI-related jobs since 2023; prompt engineer and AI engineer top LinkedIn's Jobs on the Rise India 2026.", "region": "India", "observedAt": "2026-08", "topics": ["ai", "jobs"] },
     { "sourceId": "maze-uxr-2026", "statement": "66% of research practitioners saw demand for research grow in 2026, though more of it is done by designers and PMs.", "region": "Global", "observedAt": "2026-03", "topics": ["research"] },
     { "sourceId": "ambitionbox-ratings", "statement": "Large IT services employers in India rate about 3.4 to 3.7 out of 5 on AmbitionBox, around the sector average of 3.6.", "region": "India", "observedAt": "2026", "topics": ["it services"] },
-    { "sourceId": "roberthalf-2026", "statement": "61% of marketing and creative managers plan to hire contract professionals in 2026.", "region": "Global", "observedAt": "2026", "topics": ["creative", "design"] }
+    { "sourceId": "roberthalf-2026", "statement": "61% of marketing and creative managers plan to hire contract professionals in 2026.", "region": "Global", "observedAt": "2026", "topics": ["creative", "design"] },
+    { "sourceId": "indeed-india-oct-2026", "statement": "Indian job postings on Indeed were up 19% year on year in October 2026; banking and finance postings rose 52% over three months while software development fell 12%.", "region": "India", "observedAt": "2026-11", "topics": ["jobs", "bfsi", "product"] },
+    { "sourceId": "foundit-nov-2026", "statement": "In India SaaS, hiring for 0 to 3 years of experience fell 11% in 2026 and 4 to 6 years fell 10%, while 7 to 10 years rose 11%.", "region": "India", "observedAt": "2026-12", "topics": ["entry", "senior", "product"] },
+    { "sourceId": "ai-designer-openings-dec-2026", "statement": "A tracker counted 389 open designer roles across 74 AI companies on 10 December 2026; excluding Anduril, openings slipped about 3% in a month.", "region": "Global", "observedAt": "2026-12", "topics": ["ai", "design"] },
+    { "sourceId": "holdco-headcount-2026", "statement": "WPP headcount fell about 10% between end 2024 and mid 2026 and Omnicom and IPG ended 2025 about 8,200 people smaller, while Publicis grew.", "region": "Global", "observedAt": "2026-09", "topics": ["creative", "design"] }
   ]
 }
